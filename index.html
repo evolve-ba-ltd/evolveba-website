@@ -141,25 +141,26 @@
   </div>
 </section>
 
-<section class="band navy" id="starter">
+<section class="band navy" id="updates">
   <div class="wrap starter">
     <div>
-      <span class="kicker">Free for new subscribers</span>
-      <h2>Get the BA career starter pack</h2>
-      <p class="lede">Thinking about a move into business analysis, or new to the role? Join the EvolveBA email list and get:</p>
+      <span class="kicker">Stay up to date</span>
+      <h2>Get EvolveBA updates</h2>
+      <p class="lede">Join the email list and we'll let you know when there's something new for business analysts:</p>
       <ul>
-        <li>The <strong>Getting Your First BA Role</strong> module as a PDF</li>
-        <li>A one-page <strong>BA skills audit</strong> sheet to find your strengths and gaps</li>
-        <li>A short, useful email each fortnight with techniques, templates and tips</li>
+        <li><strong>New content:</strong> training modules, templates and AI prompts as they're added</li>
+        <li><strong>Tools:</strong> useful apps and resources worth adding to your kit</li>
+        <li><strong>BA events:</strong> conferences, meetups and webinars worth knowing about</li>
       </ul>
+      <p>Everything on the site stays free, whether you sign up or not.</p>
     </div>
     <form class="signup" id="signup" novalidate>
       <label for="email">Your email address</label>
       <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-      <label class="check"><input id="consent" type="checkbox" required> I agree to receive emails from EvolveBA. I can unsubscribe at any time.</label>
-      <button class="btn primary" type="submit">Send me the starter pack</button>
+      <label class="check"><input id="consent" type="checkbox" required> I'd like to receive emails from EvolveBA about new content, tools and BA events. I can unsubscribe at any time.</label>
+      <button class="btn primary" type="submit">Sign me up</button>
       <p id="signupMsg" role="status" aria-live="polite"></p>
-      <p class="note">We'll only use your email to send EvolveBA updates. Unsubscribe at any time.</p>
+      <p class="note">We'll only use your email to send EvolveBA updates. Every email has an unsubscribe link.</p>
     </form>
   </div>
 </section>
@@ -182,7 +183,7 @@
 <script src="js/site.js"></script>
 <script>
 {
-  /* Email sign-up. Connect this to your email provider (for example Payhip or Mailchimp)
+  /* Email sign-up. Connect this to your email provider (for example MailerLite, Kit or Mailchimp)
      by setting SIGNUP_URL to the provider's form endpoint. Until then the form says so. */
   const SIGNUP_URL = '';
   const f = document.getElementById('signup'), msg = document.getElementById('signupMsg');
@@ -191,7 +192,7 @@
     const em = document.getElementById('email'), ok = document.getElementById('consent');
     if (!/^\S+@\S+\.\S+$/.test(em.value)) { msg.textContent = 'Please enter a valid email address.'; em.focus(); return; }
     if (!ok.checked) { msg.textContent = 'Please tick the box to agree to receive emails.'; ok.focus(); return; }
-    if (!SIGNUP_URL) { msg.textContent = 'Sign-up isn’t connected yet: the starter pack launches soon.'; return; }
+    if (!SIGNUP_URL) { msg.textContent = 'Sign-up isn’t connected yet. Please check back soon.'; return; }
     f.action = SIGNUP_URL; f.method = 'post'; f.submit();
   });
 }
