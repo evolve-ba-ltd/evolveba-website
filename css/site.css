@@ -53,7 +53,7 @@ code{overflow-wrap:anywhere}
 .band.alt{background:var(--bg2)}
 .band.navy{background:var(--navy);color:#fff}
 .band.navy .muted{color:#B8C4D6}
-.band.navy a{color:var(--teal-on-navy)}
+.band.navy a:not(.btn){color:var(--teal-on-navy)}
 .band.mist{background:var(--mist)}
 .lede{font-size:clamp(17px,1.6vw,19px);color:var(--slate);max-width:62ch}
 .navy .lede{color:#C9D4E3}
