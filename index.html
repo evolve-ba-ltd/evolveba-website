@@ -41,16 +41,6 @@
 .sample pre{margin:0;padding:20px;font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;color:var(--ink)}
 .copy{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--teal);background:var(--card);color:var(--teal-text);font:600 14px var(--body);cursor:pointer}
 .copy:hover{background:var(--teal);color:#fff}
-.starter{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-@media(max-width:800px){.starter{grid-template-columns:1fr}}
-.starter ul{padding-left:20px;margin:0 0 1em}
-.starter li{margin-bottom:6px}
-.signup{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:24px;display:grid;gap:12px}
-.signup input{width:100%;background:#fff;color:#14254A;border-color:#fff}
-.signup .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:#C9D4E3}
-.signup .check input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
-.signup .note{font-size:14px;color:#9FB0C8;margin:0}
-#signupMsg{font-weight:600;color:var(--teal-on-navy);margin:0}
 .principles{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .principles div{border-top:4px solid var(--teal);padding-top:16px}
 .principles p{color:var(--slate);margin:0}
@@ -141,30 +131,6 @@
   </div>
 </section>
 
-<section class="band navy" id="updates">
-  <div class="wrap starter">
-    <div>
-      <span class="kicker">Stay up to date</span>
-      <h2>Get EvolveBA updates</h2>
-      <p class="lede">Join the email list and we'll let you know when there's something new for business analysts:</p>
-      <ul>
-        <li><strong>New content:</strong> training modules, templates and AI prompts as they're added</li>
-        <li><strong>Tools:</strong> useful apps and resources worth adding to your kit</li>
-        <li><strong>BA events:</strong> conferences, meetups and webinars worth knowing about</li>
-      </ul>
-      <p>Everything on the site stays free, whether you sign up or not.</p>
-    </div>
-    <form class="signup" id="signup" novalidate>
-      <label for="email">Your email address</label>
-      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-      <label class="check"><input id="consent" type="checkbox" required> I'd like to receive emails from EvolveBA about new content, tools and BA events. I can unsubscribe at any time.</label>
-      <button class="btn primary" type="submit">Sign me up</button>
-      <p id="signupMsg" role="status" aria-live="polite"></p>
-      <p class="note">We'll only use your email to send EvolveBA updates. Every email has an unsubscribe link.</p>
-    </form>
-  </div>
-</section>
-
 <section class="band">
   <div class="wrap">
     <h2>How EvolveBA works</h2>
@@ -181,21 +147,5 @@
 
 <footer id="foot"></footer>
 <script src="js/site.js"></script>
-<script>
-{
-  /* Email sign-up. Connect this to your email provider (for example MailerLite, Kit or Mailchimp)
-     by setting SIGNUP_URL to the provider's form endpoint. Until then the form says so. */
-  const SIGNUP_URL = '';
-  const f = document.getElementById('signup'), msg = document.getElementById('signupMsg');
-  f.addEventListener('submit', e => {
-    e.preventDefault();
-    const em = document.getElementById('email'), ok = document.getElementById('consent');
-    if (!/^\S+@\S+\.\S+$/.test(em.value)) { msg.textContent = 'Please enter a valid email address.'; em.focus(); return; }
-    if (!ok.checked) { msg.textContent = 'Please tick the box to agree to receive emails.'; ok.focus(); return; }
-    if (!SIGNUP_URL) { msg.textContent = 'Sign-up isn’t connected yet. Please check back soon.'; return; }
-    f.action = SIGNUP_URL; f.method = 'post'; f.submit();
-  });
-}
-</script>
 </body>
 </html>

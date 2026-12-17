@@ -43,7 +43,6 @@
           <li><a href="prompts.html#context">AI context block</a></li>
           <li><a href="toolkit.html#techniques">Techniques cheat sheet</a></li>
           <li><a href="training.html#capstone">Capstone case study</a></li>
-          <li><a href="index.html#updates">Sign up for updates</a></li>
         </ul></div>
       </div>
       <div class="legal">
