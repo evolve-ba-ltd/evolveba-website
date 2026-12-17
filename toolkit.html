@@ -21,6 +21,9 @@
 .prod .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .prod ul{margin:0;padding-left:18px;color:var(--slate);font-size:15px}
 .prod .status{margin-top:auto;font-size:14px;font-weight:600;color:var(--teal-text)}
+.prod .dl{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.prod .dl .btn{flex:1 1 140px;justify-content:center}
+.prod .dl small{display:block;width:100%;font-size:13px;color:var(--slate)}
 .bundle{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
 @media(max-width:800px){.bundle{grid-template-columns:1fr}}
 .bundle ol{margin:0;padding-left:22px;display:grid;gap:6px}
@@ -39,19 +42,19 @@
   <div class="wrap">
     <span class="kicker">BA toolkit</span>
     <h1>Templates that do the heavy lifting</h1>
-    <p class="lede">Professional, branded templates for the documents every BA produces, each with guidance notes and a worked example. Plus a one-page cheat sheet of the techniques you'll use most.</p>
+    <p class="lede">Free templates for the documents every BA produces, each with guidance notes and a worked example. Download them in Word, Excel or PDF, plus a one-page cheat sheet of the techniques you'll use most.</p>
     <div class="btns"><a class="btn primary" href="#templates">See the templates</a><a class="btn ghost" href="#techniques">Techniques cheat sheet</a></div>
   </div>
   <svg class="steps" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="28" width="11" height="17" rx="2.5" fill="#1E3563"/><rect x="18.5" y="17" width="11" height="28" rx="2.5" fill="#1E3563"/><rect x="34" y="4" width="11" height="41" rx="2.5" fill="#0F8B8D"/></svg>
 </section>
 
 <nav class="jump" aria-label="On this page"><div class="wrap">
-  <a href="#templates">Templates</a><a href="#bundle">Complete toolkit</a><a href="#techniques">Techniques cheat sheet</a><a href="#tips">Using templates well</a>
+  <a href="#templates">Templates</a><a href="#bundle">Download everything</a><a href="#techniques">Techniques cheat sheet</a><a href="#tips">Using templates well</a>
 </div></nav>
 
 <section class="band" id="templates">
   <div class="wrap">
-    <div class="shead"><div><h2>The templates</h2><p class="lede">Each template follows the same worked example, Brightwater Homes, so you can see how the pieces fit together across a real piece of work.</p></div></div>
+    <div class="shead"><div><h2>The templates</h2><p class="lede">Each template follows the same worked example, Brightwater Homes (a fictional housing association), so you can see how the pieces fit together across a real piece of work. All free: no sign-up needed.</p></div></div>
     <div class="grid" id="prods"></div>
   </div>
 </section>
@@ -59,10 +62,10 @@
 <section class="band mist" id="bundle">
   <div class="wrap bundle">
     <div>
-      <span class="kicker">Best value</span>
+      <span class="kicker">One download</span>
       <h2>The complete BA toolkit</h2>
-      <p class="lede">All six toolkit products together, so you have a consistent set of documents from the first conversation with a sponsor to measuring benefits after go-live.</p>
-      <a class="btn primary" href="index.html#starter">Tell me when it launches</a>
+      <p class="lede">All five templates in one zip file, in Word, Excel and PDF, so you have a consistent set of documents from the first conversation with a sponsor to the business case. The AI prompt library is free online.</p>
+      <div class="btns"><a class="btn primary" href="downloads/evolveba-ba-toolkit.zip" download>Download all templates (zip, 2.5 MB)</a><a class="btn ghost" href="prompts.html">Browse the AI prompts</a></div>
     </div>
     <ol>
       <li>Discovery and elicitation pack</li>
@@ -70,7 +73,7 @@
       <li>Process and gap analysis template</li>
       <li>BA registers workbook</li>
       <li>Business case workbook</li>
-      <li>AI prompt library for business analysts</li>
+      <li><a href="prompts.html">AI prompt library for business analysts</a> (online)</li>
     </ol>
   </div>
 </section>
@@ -104,13 +107,14 @@
 <script>
 {
   const prods = [
-    { t: 'Discovery and elicitation pack', k: 'Discovery', d: 'Everything to plan and run discovery with confidence.', li: ['Choosing an elicitation technique and an elicitation plan', 'Stakeholder interview guide with a question bank', 'Interview notes, findings and an after-elicitation checklist'] },
-    { t: 'Business Requirements Document', k: 'Requirements', d: 'A clear, complete BRD that stakeholders will actually read.', li: ['Objectives, scope and stakeholders', 'Functional and non-functional requirements', 'Assumptions, constraints and sign-off'] },
-    { t: 'Process and gap analysis', k: 'Analysis', d: 'Map the current state, design the future state and plan the gap.', li: ['SWOT and context analysis', 'As-is and to-be process maps', 'Gap analysis from current to target state'] },
-    { t: 'BA registers workbook', k: 'Spreadsheet', d: 'The registers that keep a piece of analysis under control.', li: ['Stakeholder register and RACI', 'User story backlog and traceability matrix', 'Data dictionary'] },
-    { t: 'Business case workbook', k: 'Spreadsheet', d: 'Compare options and build a defensible case for investment.', li: ['Options appraisal with weighted scoring', 'Costs and benefits', 'Recommendation summary'] },
-    { t: 'AI prompt library for BAs', k: 'AI', d: '44 prompts across the BA lifecycle, in UK and US editions, with junior BA versions.', li: ['Context block for any AI tool', 'Prompts from discovery to evaluation', 'Guardrails and a quality checklist'], link: 'prompts.html' }
+    { t: 'Discovery and elicitation pack', k: 'Discovery', d: 'Everything to plan and run discovery with confidence.', li: ['Comparing elicitation techniques and an elicitation plan', 'Stakeholder interview guide with a question bank', 'Workshop agenda, notes record and an after-elicitation checklist'], f: 'discovery-and-elicitation-pack', x: 'docx' },
+    { t: 'Business Requirements Document', k: 'Requirements', d: 'A clear, complete BRD that stakeholders will actually read.', li: ['Objectives, scope and stakeholders', 'Functional and non-functional requirements', 'Assumptions, constraints and sign-off'], f: 'business-requirements-document-template', x: 'docx' },
+    { t: 'Process and gap analysis', k: 'Analysis', d: 'Map the current state, design the future state and plan the gap.', li: ['SIPOC to set the process scope', 'As-is and to-be process maps', 'Gap analysis, root cause analysis and SWOT'], f: 'process-and-gap-analysis-template', x: 'docx' },
+    { t: 'BA registers workbook', k: 'Spreadsheet', d: 'The registers that keep a piece of analysis under control.', li: ['Stakeholder register and RACI', 'User stories and traceability matrix', 'Data dictionary'], f: 'ba-registers-workbook', x: 'xlsx' },
+    { t: 'Business case workbook', k: 'Spreadsheet', d: 'Compare options and build a defensible case for investment.', li: ['Options screening and weighted scoring', 'Costs, benefits, ROI, NPV and payback', 'Sensitivity analysis and a business case outline'], f: 'business-case-workbook', x: 'xlsx' },
+    { t: 'AI prompt library for BAs', k: 'AI', d: '44 prompts across the BA lifecycle, with junior BA versions.', li: ['Context block for any AI tool', 'Prompts from discovery to evaluation', 'Guardrails and a quality checklist'], link: 'prompts.html' }
   ];
+  const size = { 'discovery-and-elicitation-pack.docx': '76 KB', 'discovery-and-elicitation-pack.pdf': '537 KB', 'business-requirements-document-template.docx': '80 KB', 'business-requirements-document-template.pdf': '617 KB', 'process-and-gap-analysis-template.docx': '327 KB', 'process-and-gap-analysis-template.pdf': '678 KB', 'ba-registers-workbook.xlsx': '78 KB', 'ba-registers-workbook.pdf': '249 KB', 'business-case-workbook.xlsx': '65 KB', 'business-case-workbook.pdf': '249 KB' };
   const mk = window.evMark;
   document.getElementById('prods').innerHTML = prods.map(p => `
     <article class="card prod">
@@ -121,7 +125,7 @@
       <div class="body">
         <p>${p.d}</p>
         <ul>${p.li.map(x => `<li>${x}</li>`).join('')}</ul>
-        ${p.link ? `<a class="more" href="${p.link}">Browse the prompts free online →</a>` : `<span class="status">Download coming soon</span>`}
+        ${p.link ? `<a class="more" href="${p.link}">Browse the prompts free online →</a>` : `<div class="dl"><a class="btn primary" href="downloads/templates/${p.f}.${p.x}" download aria-label="Download ${p.t} as ${p.x === 'docx' ? 'Word' : 'Excel'}">${p.x === 'docx' ? 'Word' : 'Excel'} (${size[p.f + '.' + p.x]})</a><a class="btn ghost" href="downloads/templates/${p.f}.pdf" download aria-label="Download ${p.t} as PDF">PDF (${size[p.f + '.pdf']})</a><small>Free to download</small></div>`}
       </div>
     </article>`).join('');
 
