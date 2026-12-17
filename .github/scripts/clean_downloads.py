@@ -4,7 +4,7 @@ Runs on GitHub whenever a file in downloads/templates or downloads/modules chang
 - Word and Excel files: author and "last modified by" become EvolveBA;
   company/manager are cleared; any link to a template on the author's PC is removed.
 - PDFs: author becomes EvolveBA and any embedded XMP metadata is removed.
-- downloads/evolveba-ba-toolkit.zip and downloads/evolveba-ba-training-modules.zip are
+- downloads/evolveba-ba-templates.zip and downloads/evolveba-ba-training-modules.zip are
   rebuilt from their folders.
 Files are only rewritten when something actually changes.
 """
@@ -19,7 +19,7 @@ import pikepdf
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # (folder, zip file, page whose download buttons point at the folder)
 SETS = [
-    ("templates", "evolveba-ba-toolkit.zip", "toolkit.html"),
+    ("templates", "evolveba-ba-templates.zip", "templates.html"),
     ("modules", "evolveba-ba-training-modules.zip", "training.html"),
 ]
 OWNER = "EvolveBA"

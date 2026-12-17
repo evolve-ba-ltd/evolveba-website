@@ -7,7 +7,7 @@ A static site (HTML, CSS and JavaScript, no build step), hosted on GitHub Pages.
 | Page | File |
 | --- | --- |
 | Home | `index.html` |
-| BA toolkit | `toolkit.html` |
+| BA templates | `templates.html` (`toolkit.html` redirects here) |
 | Training programme | `training.html` |
 | AI prompt library | `prompts.html` (prompts live in `js/prompts.js`) |
 | BA tools & links | `resources.html` |
@@ -26,5 +26,5 @@ The `CNAME` file tells GitHub Pages to serve the site at evolveba.co.uk.
 
 A GitHub Action (`.github/workflows/clean-downloads.yml`) then runs automatically. It replaces the
 author details in the files with "EvolveBA", removes any link to a template on your PC, and rebuilds
-`downloads/evolveba-ba-toolkit.zip` and `downloads/evolveba-ba-training-modules.zip`. It shows a
-warning on the run if an uploaded file name doesn't match a download link on the Toolkit or Training page.
+`downloads/evolveba-ba-templates.zip` and `downloads/evolveba-ba-training-modules.zip`. It shows a
+warning on the run if an uploaded file name doesn't match a download link on the Templates or Training page.

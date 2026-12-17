@@ -6,7 +6,7 @@
 
   const pages = [
     ['index.html', 'Home'],
-    ['toolkit.html', 'Toolkit'],
+    ['templates.html', 'Templates'],
     ['training.html', 'Training'],
     ['prompts.html', 'AI prompts'],
     ['resources.html', 'BA tools & links']
@@ -41,7 +41,7 @@
         <div><h4>Explore</h4><ul>${pages.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
         <div><h4>Popular</h4><ul>
           <li><a href="prompts.html#context">AI context block</a></li>
-          <li><a href="toolkit.html#techniques">Techniques cheat sheet</a></li>
+          <li><a href="templates.html#techniques">Techniques cheat sheet</a></li>
           <li><a href="training.html#capstone">Capstone case study</a></li>
           <li><a href="licence.html">Licence and terms</a></li>
           <li><a href="contact.html">Contact us</a></li>
