@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us: EvolveBA</title>
+<meta name="claude:search" content="The EvolveBA contact page: a form asking for full name, email address and message, with a note on how contact details are used.">
+<meta name="description" content="Get in touch with EvolveBA: questions, feedback, tool suggestions or a request to use our material.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='28' width='11' height='17' rx='2.5' fill='%2314254A'/%3E%3Crect x='18.5' y='17' width='11' height='28' rx='2.5' fill='%2314254A'/%3E%3Crect x='34' y='4' width='11' height='41' rx='2.5' fill='%230F8B8D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+.cform{display:grid;gap:18px}
+.cform .field{display:grid;gap:6px}
+.cform input,.cform textarea{width:100%}
+.cform textarea{min-height:180px;padding:12px 14px;resize:vertical;line-height:1.5}
+.cform textarea:focus{outline:3px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+.cform .hint{font-size:14px;color:var(--slate);font-weight:400}
+.cform [aria-invalid=true]{border-color:#B42318}
+.cform .err{font-size:14px;color:#B42318;font-weight:600;margin:0}
+.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cform button[disabled]{opacity:.6;cursor:wait}
+.status{margin:0;font-weight:600;border-radius:10px;padding:14px 16px;display:none}
+.status.ok{display:block;background:var(--mist);color:var(--ink);border-left:4px solid var(--teal)}
+.status.bad{display:block;background:#FDECEA;color:#7A1A12;border-left:4px solid #B42318}
+.side h2{font-size:clamp(20px,2.4vw,24px);margin:0 0 10px}
+.side ul{padding-left:20px;margin:0 0 1em;color:var(--slate)}
+.side li{margin-bottom:6px}
+.side p{color:var(--slate)}
+.side section+section{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header id="top"></header>
+
+<main>
+<section class="phero">
+  <div class="wrap">
+    <span class="kicker">Contact us</span>
+    <h1>Get in touch</h1>
+    <p class="lede">Questions, feedback, a tool or event we should know about, or a request to use EvolveBA material? Send us a message and we'll get back to you.</p>
+  </div>
+  <svg class="steps" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="28" width="11" height="17" rx="2.5" fill="#1E3563"/><rect x="18.5" y="17" width="11" height="28" rx="2.5" fill="#1E3563"/><rect x="34" y="4" width="11" height="41" rx="2.5" fill="#0F8B8D"/></svg>
+</section>
+
+<section class="band">
+  <div class="wrap contact">
+    <div class="card">
+      <form class="cform" id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="nameErr">
+          <p class="err" id="nameErr" hidden></p>
+        </div>
+        <div class="field">
+          <label for="email">Email address <span class="hint">so we can reply</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="emailErr">
+          <p class="err" id="emailErr" hidden></p>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required maxlength="5000" aria-describedby="messageErr"></textarea>
+          <p class="err" id="messageErr" hidden></p>
+        </div>
+        <!-- Hidden from people; spam bots tend to tick it, and Web3Forms then rejects the message -->
+        <div class="hp" aria-hidden="true"><label>Leave this unticked <input type="checkbox" name="botcheck" tabindex="-1"></label></div>
+        <div><button class="btn primary" type="submit" id="sendBtn">Send message</button></div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <aside class="side">
+      <section>
+        <h2>What to get in touch about</h2>
+        <ul>
+          <li>Questions or feedback about the templates, modules or prompts</li>
+          <li>A tool, resource or BA event worth sharing</li>
+          <li>Permission to use EvolveBA material in a way our <a href="licence.html">licence and terms</a> don't cover</li>
+          <li>Something on the site that's wrong or doesn't work</li>
+        </ul>
+      </section>
+      <section id="privacy">
+        <h2>How we use your details</h2>
+        <p>We only use your name, email address and message to read and reply to your message. We don't add you to a mailing list, and we never sell or share your details.</p>
+        <p>The form is run by Web3Forms, a form service that passes your message to our inbox. We delete messages once they're no longer needed. You can ask us to see or delete what we hold about you at any time by sending a message through this form.</p>
+      </section>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer id="foot"></footer>
+<script src="js/site.js"></script>
+<script>
+{
+  /* Messages are delivered to EvolveBA's inbox by Web3Forms (web3forms.com).
+     The access key is designed to be public: it only lets this form send messages to that inbox. */
+  const ACCESS_KEY = 'a3e9ea24-8130-4204-9d6b-24298907d95b';
+  const f = document.getElementById('contactForm'), btn = document.getElementById('sendBtn'), status = document.getElementById('status');
+  const fields = {
+    name: v => v.trim().length >= 2 || 'Please enter your full name.',
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Please enter a valid email address, like name@example.com.',
+    message: v => v.trim().length >= 10 || 'Please write a message of at least a few words.'
+  };
+  const show = (cls, text) => { status.className = 'status ' + cls; status.textContent = text; };
+  const check = () => {
+    let first = null;
+    for (const [id, rule] of Object.entries(fields)) {
+      const el = document.getElementById(id), err = document.getElementById(id + 'Err'), res = rule(el.value);
+      const bad = res !== true;
+      el.setAttribute('aria-invalid', bad);
+      err.hidden = !bad; err.textContent = bad ? res : '';
+      if (bad && !first) first = el;
+    }
+    if (first) first.focus();
+    return !first;
+  };
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    status.className = 'status';
+    if (!check()) return;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    const data = Object.fromEntries(new FormData(f));
+    data.botcheck = f.botcheck.checked;
+    Object.assign(data, { access_key: ACCESS_KEY, subject: 'New message from the EvolveBA website', from_name: 'EvolveBA website' });
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.success) {
+        f.reset();
+        show('ok', 'Thanks, your message has been sent. We’ll reply to the email address you gave.');
+      } else {
+        show('bad', 'Sorry, your message didn’t send. Please try again in a few minutes.');
+      }
+    } catch {
+      show('bad', 'Sorry, your message didn’t send. Please check your internet connection and try again.');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Send message';
+    }
+  });
+  for (const id of Object.keys(fields)) document.getElementById(id).addEventListener('input', e => {
+    if (e.target.getAttribute('aria-invalid') === 'true' && fields[id](e.target.value) === true) {
+      e.target.setAttribute('aria-invalid', 'false'); document.getElementById(id + 'Err').hidden = true;
+    }
+  });
+}
+</script>
+</body>
+</html>

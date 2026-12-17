@@ -44,6 +44,7 @@
           <li><a href="toolkit.html#techniques">Techniques cheat sheet</a></li>
           <li><a href="training.html#capstone">Capstone case study</a></li>
           <li><a href="licence.html">Licence and terms</a></li>
+          <li><a href="contact.html">Contact us</a></li>
         </ul></div>
       </div>
       <div class="legal">
