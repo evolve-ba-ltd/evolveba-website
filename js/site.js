@@ -36,7 +36,7 @@
       <div class="cols">
         <div>
           <a class="brand" href="index.html" style="margin-bottom:12px">${mark(28, '#FFFFFF', '#FFFFFF', '#3FC1C3')}<span class="wm">evolve<span>BA</span></span></a>
-          <p style="margin:12px 0 0">Grow your analysis, step by step. Practical, plain-English resources for aspiring and junior business analysts.</p>
+          <p style="margin:12px 0 0">Evolve your analysis, step by step. Practical, plain-English resources for aspiring and junior business analysts.</p>
         </div>
         <div><h4>Explore</h4><ul>${pages.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>
         <div><h4>Popular</h4><ul>
