@@ -15,7 +15,7 @@ A static site (HTML, CSS and JavaScript, no build step), hosted on GitHub Pages.
 The header and footer for every page are in `js/site.js`; shared styles are in `css/site.css`.
 The `CNAME` file tells GitHub Pages to serve the site at evolveba.co.uk.
 
-© Evolve BA Limited. All rights reserved.
+© Evolve BA Limited. Site content is free to use under the terms on [licence.html](licence.html).
 
 ## Updating a template or training module
 

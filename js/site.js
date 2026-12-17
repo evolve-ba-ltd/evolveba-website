@@ -43,10 +43,11 @@
           <li><a href="prompts.html#context">AI context block</a></li>
           <li><a href="toolkit.html#techniques">Techniques cheat sheet</a></li>
           <li><a href="training.html#capstone">Capstone case study</a></li>
+          <li><a href="licence.html">Licence and terms</a></li>
         </ul></div>
       </div>
       <div class="legal">
-        <p style="margin:0 0 6px">© ${new Date().getFullYear()} Evolve BA Limited. All rights reserved.</p>
+        <p style="margin:0 0 6px">© ${new Date().getFullYear()} Evolve BA Limited. Free to use under our <a href="licence.html">licence and terms</a>.</p>
         <p style="margin:0">Training material only; it doesn't replace professional advice. Content is aligned with widely used BA practice (such as BABOK and BCS syllabi) and is not endorsed by IIBA or BCS. External links go to independent sites we don't control.</p>
       </div>
     </div>`;
