@@ -1,0 +1,48 @@
+# Cleans personal details from template downloads and rebuilds the all-templates zip.
+# Runs automatically when files in downloads/templates are uploaded or changed.
+name: Clean templates and rebuild zip
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "downloads/templates/**"
+      - ".github/scripts/clean_templates.py"
+      - ".github/workflows/clean-templates.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: clean-templates
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PDF tool
+        run: pip install pikepdf
+
+      - name: Clean templates and rebuild zip
+        run: python .github/scripts/clean_templates.py
+
+      - name: Save changes
+        run: |
+          if [ -z "$(git status --porcelain downloads)" ]; then
+            echo "Nothing to change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads
+          git commit -m "Clean template details and rebuild zip"
+          git pull --rebase origin main
+          git push
