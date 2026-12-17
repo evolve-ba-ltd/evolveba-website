@@ -112,6 +112,28 @@
       ['Google Gemini', 'https://gemini.google.com/', 'AI assistant integrated with Google Workspace; Gems save reusable instructions.', 'Free plan'],
       ['Microsoft Copilot', 'https://copilot.microsoft.com/', 'AI assistant that can work with files in Microsoft 365 when your organisation enables it.', 'Free plan']
     ]],
+    ['Tool collections', 'Handy collections of small tools that run in your browser, for the odd jobs that crop up on any project.', [
+      ['IT-Tools', 'https://it-tools.tech/', 'Collection of tools that run in your browser for working with text, images, development, conversions and more.', 'Free'],
+      ['Bacon Tools', 'https://bacontools.com/', 'Collection of tools that run in your browser for working with text, images, development, PDFs and more.', 'Free'],
+      ['Jellykit', 'https://jellykit.site/', 'Over 500 tools that run in your browser, to help with just about anything.', 'Free']
+    ]],
+    ['Images', 'Edit, compress and convert images for documents, slides and web pages.', [
+      ['Photopea', 'https://www.photopea.com/', 'Online photo editor that works much like Photoshop, in your browser.', 'Free plan'],
+      ['ToWebP', 'https://towebp.io/', 'Convert one image or many to WebP format to make them much smaller.', 'Free'],
+      ['Squoosh', 'https://squoosh.app/', 'Compress an image and convert it to WebP, AVIF, JPEG or PNG, comparing the quality side by side.', 'Free']
+    ]],
+    ['PDF', 'Edit, merge, split and convert PDF files in your browser. Check your organisation’s policy before uploading confidential documents to online tools.', [
+      ['TinyWow', 'https://tinywow.com/tools/pdf', 'Collection of browser-based tools for working with PDF files.', 'Free plan'],
+      ['Stirling PDF', 'https://stirling.com/app/editor', 'Browser-based PDF editor from the open-source Stirling PDF project.', 'Free plan']
+    ]],
+    ['Utilities', 'Small tools for the technical and admin jobs BAs meet: data formats, APIs, dates, QR codes, video and scheduling.', [
+      ['JSON Formatter', 'https://jsonformatter.org/', 'Browser-based tools for working with JSON files.', 'Free'],
+      ['GenQRCode', 'https://genqrcode.com/', 'Create QR codes, for example to point workshop attendees to a survey.', 'Free plan'],
+      ['VEED video compressor', 'https://www.veed.io/tools/video-compressor', 'Browser-based tool to reduce the size of video files.', 'Free plan'],
+      ['Postman', 'https://www.postman.com/', 'Test and work with APIs, useful when checking integration requirements.', 'Free plan'],
+      ['Epoch Converter', 'https://www.epochconverter.com/', 'Convert between human-readable dates and Epoch (Unix) dates and times.', 'Free'],
+      ['Doodle', 'https://doodle.com/en/product/polls/', 'Find a time that suits everyone for group meetings and workshops with a quick poll.', 'Free plan']
+    ]],
     ['Standards and guidance', 'Authoritative references to check your practice against.', [
       ['GOV.UK Service Manual', 'https://www.gov.uk/service-manual', 'How UK government designs and runs services, including user research and agile delivery.', 'Free'],
       ['GOV.UK Service Standard', 'https://www.gov.uk/service-manual/service-standard', 'The 14 points public services are assessed against; a good checklist for any service.', 'Free'],
@@ -137,7 +159,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const host = u => new URL(u).hostname.replace(/^www\./, '');
   const box = document.getElementById('cats'), fl = document.getElementById('filter'), lq = document.getElementById('lq');
-  const short = ['All', 'Diagramming', 'Requirements', 'Prototyping', 'Data', 'AI', 'Standards', 'Professional bodies', 'Community'];
+  const short = ['All', 'Diagramming', 'Requirements', 'Prototyping', 'Data', 'AI', 'Tool collections', 'Images', 'PDF', 'Utilities', 'Standards', 'Professional bodies', 'Community'];
   let cur = 0;
   const draw = () => {
     const t = lq.value.trim().toLowerCase();
