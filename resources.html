@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BA tools and links: EvolveBA</title>
+<meta name="claude:search" content="The EvolveBA directory of useful websites and tools for business analysts: diagramming and process modelling, requirements and agile, prototyping, data analysis, AI assistants, standards and guidance, professional bodies, and communities. Filterable cards with a note on what each tool is good for and whether it has a free option.">
+<meta name="description" content="A hand-picked directory of tools and websites for business analysts: diagramming, BPMN, requirements, prototyping, data, AI, standards, professional bodies and communities.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='28' width='11' height='17' rx='2.5' fill='%2314254A'/%3E%3Crect x='18.5' y='17' width='11' height='28' rx='2.5' fill='%2314254A'/%3E%3Crect x='34' y='4' width='11' height='41' rx='2.5' fill='%230F8B8D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.filter{display:flex;gap:8px;flex-wrap:wrap}
+.filter button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px var(--body);cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.bar{position:static;background:var(--bg);padding:16px 0;border-bottom:1px solid var(--line);z-index:9}
+@media(min-width:900px){.bar{position:sticky;top:68px}}
+.bar .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.bar input{flex:0 1 300px}
+.cat{padding-top:44px}
+.cat>p{color:var(--slate);max-width:70ch}
+.links{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.lk{display:flex;flex-direction:column;gap:6px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.lk:hover{border-color:var(--teal);transform:translateY(-2px);color:inherit}
+.lk h3{font-size:17px;margin:0;display:flex;justify-content:space-between;gap:8px}
+.lk h3 span{color:var(--teal-text);font-size:15px}
+.lk p{margin:0;color:var(--slate);font-size:15px}
+.lk .meta{margin-top:auto;padding-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lk .dom{font-size:13px;color:var(--slate)}
+.free{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--mist);color:var(--teal-text)}
+.suggest{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:800px){.suggest{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header id="top"></header>
+
+<main>
+<section class="phero">
+  <div class="wrap">
+    <span class="kicker">BA tools &amp; links</span>
+    <h1>The best tools and sites for business analysts</h1>
+    <p class="lede">A hand-picked directory of the tools BAs use every day and the guidance worth bookmarking. Most have a free version, so you can practise before your employer buys a licence.</p>
+  </div>
+  <svg class="steps" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="28" width="11" height="17" rx="2.5" fill="#1E3563"/><rect x="18.5" y="17" width="11" height="28" rx="2.5" fill="#1E3563"/><rect x="34" y="4" width="11" height="41" rx="2.5" fill="#0F8B8D"/></svg>
+</section>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="filter" id="filter" role="group" aria-label="Filter by category"></div>
+    <label for="lq" style="position:absolute;left:-9999px">Search tools</label>
+    <input id="lq" type="search" placeholder="Search tools" autocomplete="off">
+  </div>
+</div>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap" id="cats"></div>
+</section>
+
+<section class="band mist">
+  <div class="wrap suggest">
+    <div>
+      <h2>Know a tool we've missed?</h2>
+      <p class="lede">This list grows with suggestions from working BAs. Tell us what you use and why it earns its place, and we'll take a look.</p>
+    </div>
+    <p class="muted small">EvolveBA is independent. We don't take payment for listings, and a link here isn't an endorsement by, or of, the organisations listed. Prices and free plans change often, so check each site before you sign up.</p>
+  </div>
+</section>
+</main>
+
+<footer id="foot"></footer>
+<script src="js/site.js"></script>
+<script>
+{
+  /* [category, intro, [[name, url, what it's good for, free option?], ...]] */
+  const cats = [
+    ['Diagramming and process modelling', 'Draw process maps, BPMN models, context diagrams and wireframe-style sketches.', [
+      ['draw.io (diagrams.net)', 'https://www.drawio.com/', 'Free, full-featured diagramming in the browser or desktop, with BPMN and UML shape libraries.', 'Free'],
+      ['Lucidchart', 'https://www.lucidchart.com/', 'Popular collaborative diagramming with process, swimlane and BPMN templates.', 'Free plan'],
+      ['Miro', 'https://miro.com/', 'Online whiteboard for workshops, journey maps, affinity mapping and retrospectives.', 'Free plan'],
+      ['Mural', 'https://www.mural.co/', 'Visual collaboration workspace with facilitation features for remote workshops.', 'Free plan'],
+      ['bpmn.io', 'https://bpmn.io/', 'Lightweight, open-source BPMN 2.0 modeller that runs in the browser.', 'Free'],
+      ['Camunda Modeler', 'https://camunda.com/download/modeler/', 'Desktop BPMN and DMN modelling tool, good for learning standard notation properly.', 'Free'],
+      ['Mermaid Live Editor', 'https://mermaid.live/', 'Turn text into flowcharts and sequence diagrams; pairs well with AI prompt 5.1.', 'Free'],
+      ['Excalidraw', 'https://excalidraw.com/', 'Quick hand-drawn style sketches for early ideas and whiteboard explanations.', 'Free']
+    ]],
+    ['Requirements, backlogs and documentation', 'Manage requirements, user stories and the shared knowledge your team relies on.', [
+      ['Jira', 'https://www.atlassian.com/software/jira', 'The most common agile backlog tool: epics, user stories, sprints and boards.', 'Free plan'],
+      ['Confluence', 'https://www.atlassian.com/software/confluence', 'Team wiki for requirements pages, decision logs and meeting notes, linked to Jira.', 'Free plan'],
+      ['Azure DevOps Boards', 'https://azure.microsoft.com/en-gb/products/devops/boards', 'Backlogs and boards for teams in the Microsoft ecosystem.', 'Free plan'],
+      ['Trello', 'https://trello.com/', 'Simple Kanban boards, ideal for small teams and personal BA task tracking.', 'Free plan'],
+      ['Notion', 'https://www.notion.so/', 'Flexible docs and databases for registers, glossaries and project notes.', 'Free plan']
+    ]],
+    ['Prototyping and design', 'Show stakeholders what a solution could look like before anyone builds it.', [
+      ['Figma', 'https://www.figma.com/', 'Industry-standard interface design and clickable prototypes, with FigJam whiteboards.', 'Free plan'],
+      ['Balsamiq', 'https://balsamiq.com/', 'Low-fidelity wireframes that keep conversations on function, not colours.', 'Free trial'],
+      ['Penpot', 'https://penpot.app/', 'Open-source design and prototyping tool that runs in the browser.', 'Free']
+    ]],
+    ['Data analysis and visualisation', 'Explore data, test hypotheses and present findings clearly.', [
+      ['Microsoft Power BI', 'https://www.microsoft.com/en-gb/power-platform/products/power-bi', 'Dashboards and reports from spreadsheets and databases; Power BI Desktop is free.', 'Free desktop'],
+      ['Tableau Public', 'https://public.tableau.com/', 'Free data visualisation for learning and public portfolios.', 'Free'],
+      ['Looker Studio', 'https://lookerstudio.google.com/', 'Google’s free dashboard tool, good for quick shareable reports.', 'Free'],
+      ['OpenRefine', 'https://openrefine.org/', 'Clean and reshape messy data, such as inconsistent names and formats.', 'Free'],
+      ['dbdiagram.io', 'https://dbdiagram.io/', 'Sketch entity relationship diagrams quickly from simple text.', 'Free plan']
+    ]],
+    ['AI assistants', 'Use these with the EvolveBA prompt library. Check your organisation’s AI policy first.', [
+      ['ChatGPT', 'https://chatgpt.com/', 'General-purpose AI assistant; Projects keep your context block between chats.', 'Free plan'],
+      ['Claude', 'https://claude.ai/', 'AI assistant strong at long documents and analysis; Projects hold reference material.', 'Free plan'],
+      ['Google Gemini', 'https://gemini.google.com/', 'AI assistant integrated with Google Workspace; Gems save reusable instructions.', 'Free plan'],
+      ['Microsoft Copilot', 'https://copilot.microsoft.com/', 'AI assistant that can work with files in Microsoft 365 when your organisation enables it.', 'Free plan']
+    ]],
+    ['Standards and guidance', 'Authoritative references to check your practice against.', [
+      ['GOV.UK Service Manual', 'https://www.gov.uk/service-manual', 'How UK government designs and runs services, including user research and agile delivery.', 'Free'],
+      ['GOV.UK Service Standard', 'https://www.gov.uk/service-manual/service-standard', 'The 14 points public services are assessed against; a good checklist for any service.', 'Free'],
+      ['The Scrum Guide', 'https://scrumguides.org/', 'The official definition of Scrum, in a short read.', 'Free'],
+      ['BPMN specification (OMG)', 'https://www.omg.org/spec/BPMN/', 'The formal BPMN 2.0 standard from the Object Management Group.', 'Free'],
+      ['WCAG 2.2', 'https://www.w3.org/TR/WCAG22/', 'Web accessibility guidelines; the basis for accessibility requirements.', 'Free'],
+      ['ICO: UK GDPR guidance', 'https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/', 'The UK regulator’s guidance on data protection, useful for privacy requirements.', 'Free'],
+      ['Nielsen Norman Group', 'https://www.nngroup.com/articles/', 'Research-based articles on UX, journey mapping and usability.', 'Free']
+    ]],
+    ['Professional bodies and certification', 'Membership, certification and the bodies of knowledge behind the profession.', [
+      ['IIBA', 'https://www.iiba.org/', 'International Institute of Business Analysis: BABOK Guide and ECBA, CCBA and CBAP certifications.', 'Membership'],
+      ['BCS, The Chartered Institute for IT', 'https://www.bcs.org/', 'UK body behind the BCS business analysis certificates and diploma.', 'Membership'],
+      ['IIBA UK Chapter', 'https://uk.iiba.org/', 'UK events, networking and volunteering for business analysts.', 'Membership']
+    ]],
+    ['Learning and community', 'Articles, discussions and people to learn from.', [
+      ['Modern Analyst', 'https://www.modernanalyst.com/', 'Long-running BA community with articles, templates and interview questions.', 'Free'],
+      ['BA Times', 'https://www.batimes.com/', 'News and practical articles from working business analysts.', 'Free'],
+      ['r/businessanalysis', 'https://www.reddit.com/r/businessanalysis/', 'Reddit community for questions about the role, careers and techniques.', 'Free'],
+      ['Atlassian Agile Coach', 'https://www.atlassian.com/agile', 'Clear, practical guides to agile ceremonies, user stories, epics and estimation.', 'Free']
+    ]]
+  ];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const host = u => new URL(u).hostname.replace(/^www\./, '');
+  const box = document.getElementById('cats'), fl = document.getElementById('filter'), lq = document.getElementById('lq');
+  const short = ['All', 'Diagramming', 'Requirements', 'Prototyping', 'Data', 'AI', 'Standards', 'Professional bodies', 'Community'];
+  let cur = 0;
+  const draw = () => {
+    const t = lq.value.trim().toLowerCase();
+    fl.innerHTML = short.map((s, i) => `<button type="button" aria-pressed="${i === cur}" data-i="${i}">${s}</button>`).join('');
+    const html = cats.map((c, i) => {
+      if (cur && cur - 1 !== i) return '';
+      const ls = c[2].filter(l => !t || (l[0] + ' ' + l[2]).toLowerCase().includes(t));
+      if (!ls.length) return '';
+      return `<section class="cat"><h2>${esc(c[0])}</h2><p>${esc(c[1])}</p><div class="links">${ls.map(l => `
+        <a class="lk" href="${esc(l[1])}" target="_blank" rel="noopener">
+          <h3>${esc(l[0])}<span aria-hidden="true">↗</span></h3>
+          <p>${esc(l[2])}</p>
+          <div class="meta"><span class="free">${esc(l[3])}</span><span class="dom">${esc(host(l[1]))}</span></div>
+        </a>`).join('')}</div></section>`;
+    }).join('');
+    box.innerHTML = html || '<p class="muted" style="padding:40px 0">No tools match that search.</p>';
+  };
+  fl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.i; draw(); } });
+  lq.addEventListener('input', draw);
+  draw();
+}
+</script>
+</body>
+</html>

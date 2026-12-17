@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BA toolkit: EvolveBA</title>
+<meta name="claude:search" content="The EvolveBA business analyst toolkit page: templates for BRDs, discovery and elicitation, process and gap analysis, BA registers and business cases, plus a quick-reference cheat sheet of BA techniques and when to use them. Navy and teal design.">
+<meta name="description" content="Business analyst templates and a techniques cheat sheet: BRD, discovery pack, process and gap analysis, registers workbook and business case workbook.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='28' width='11' height='17' rx='2.5' fill='%2314254A'/%3E%3Crect x='18.5' y='17' width='11' height='28' rx='2.5' fill='%2314254A'/%3E%3Crect x='34' y='4' width='11' height='41' rx='2.5' fill='%230F8B8D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.prod{position:relative;overflow:hidden;padding:0}
+.prod .cover{background:var(--navy);color:#fff;padding:20px 22px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+.prod .cover small{font-size:13px;font-weight:600;color:var(--teal-on-navy)}
+.prod .cover strong{font:800 21px/1.15 var(--head)}
+.prod .cover .lg{display:flex;align-items:center;gap:6px;font:800 13px var(--head)}
+.prod .cover .lg span{color:var(--teal-on-navy)}
+.prod .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prod ul{margin:0;padding-left:18px;color:var(--slate);font-size:15px}
+.prod .status{margin-top:auto;font-size:14px;font-weight:600;color:var(--teal-text)}
+.bundle{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+@media(max-width:800px){.bundle{grid-template-columns:1fr}}
+.bundle ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px var(--body);cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.tech td:nth-child(2){color:var(--slate)}
+.tech .st{font-size:13px;font-weight:600;color:var(--teal-text);white-space:nowrap}
+</style>
+</head>
+<body>
+<header id="top"></header>
+
+<main>
+<section class="phero">
+  <div class="wrap">
+    <span class="kicker">BA toolkit</span>
+    <h1>Templates that do the heavy lifting</h1>
+    <p class="lede">Professional, branded templates for the documents every BA produces, each with guidance notes and a worked example. Plus a one-page cheat sheet of the techniques you'll use most.</p>
+    <div class="btns"><a class="btn primary" href="#templates">See the templates</a><a class="btn ghost" href="#techniques">Techniques cheat sheet</a></div>
+  </div>
+  <svg class="steps" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="28" width="11" height="17" rx="2.5" fill="#1E3563"/><rect x="18.5" y="17" width="11" height="28" rx="2.5" fill="#1E3563"/><rect x="34" y="4" width="11" height="41" rx="2.5" fill="#0F8B8D"/></svg>
+</section>
+
+<nav class="jump" aria-label="On this page"><div class="wrap">
+  <a href="#templates">Templates</a><a href="#bundle">Complete toolkit</a><a href="#techniques">Techniques cheat sheet</a><a href="#tips">Using templates well</a>
+</div></nav>
+
+<section class="band" id="templates">
+  <div class="wrap">
+    <div class="shead"><div><h2>The templates</h2><p class="lede">Each template follows the same worked example, Brightwater Homes, so you can see how the pieces fit together across a real piece of work.</p></div></div>
+    <div class="grid" id="prods"></div>
+  </div>
+</section>
+
+<section class="band mist" id="bundle">
+  <div class="wrap bundle">
+    <div>
+      <span class="kicker">Best value</span>
+      <h2>The complete BA toolkit</h2>
+      <p class="lede">All six toolkit products together, so you have a consistent set of documents from the first conversation with a sponsor to measuring benefits after go-live.</p>
+      <a class="btn primary" href="index.html#starter">Tell me when it launches</a>
+    </div>
+    <ol>
+      <li>Discovery and elicitation pack</li>
+      <li>Business Requirements Document (BRD) template</li>
+      <li>Process and gap analysis template</li>
+      <li>BA registers workbook</li>
+      <li>Business case workbook</li>
+      <li>AI prompt library for business analysts</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="techniques">
+  <div class="wrap">
+    <div class="shead"><div><h2>Techniques cheat sheet</h2><p class="lede">The core BA techniques, what each one is for, and when to reach for it.</p></div></div>
+    <div class="filter" id="techFilter" role="group" aria-label="Filter techniques by stage"></div>
+    <table class="tech stack">
+      <thead><tr><th>Technique</th><th>Use it to</th><th>When</th></tr></thead>
+      <tbody id="techRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band alt" id="tips">
+  <div class="wrap">
+    <h2>Using templates well</h2>
+    <div class="grid" style="margin-top:24px">
+      <div class="card"><h3>Tailor, don't fill</h3><p>A template is a checklist of questions, not a form. Delete sections that don't help your audience and add what's missing.</p></div>
+      <div class="card"><h3>Start early, refine often</h3><p>Open the document in week one with what you know. Gaps and open questions are useful content, not failure.</p></div>
+      <div class="card"><h3>Keep one version of the truth</h3><p>Use version numbers and a change log. Link registers to requirements by ID so traceability comes for free.</p></div>
+      <div class="card"><h3>Write for the reader</h3><p>Sponsors read the summary; developers read the detail. Lead every document with what the reader needs to decide or do.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="foot"></footer>
+<script src="js/site.js"></script>
+<script>
+{
+  const prods = [
+    { t: 'Discovery and elicitation pack', k: 'Discovery', d: 'Everything to plan and run discovery with confidence.', li: ['Choosing an elicitation technique and an elicitation plan', 'Stakeholder interview guide with a question bank', 'Interview notes, findings and an after-elicitation checklist'] },
+    { t: 'Business Requirements Document', k: 'Requirements', d: 'A clear, complete BRD that stakeholders will actually read.', li: ['Objectives, scope and stakeholders', 'Functional and non-functional requirements', 'Assumptions, constraints and sign-off'] },
+    { t: 'Process and gap analysis', k: 'Analysis', d: 'Map the current state, design the future state and plan the gap.', li: ['SWOT and context analysis', 'As-is and to-be process maps', 'Gap analysis from current to target state'] },
+    { t: 'BA registers workbook', k: 'Spreadsheet', d: 'The registers that keep a piece of analysis under control.', li: ['Stakeholder register and RACI', 'User story backlog and traceability matrix', 'Data dictionary'] },
+    { t: 'Business case workbook', k: 'Spreadsheet', d: 'Compare options and build a defensible case for investment.', li: ['Options appraisal with weighted scoring', 'Costs and benefits', 'Recommendation summary'] },
+    { t: 'AI prompt library for BAs', k: 'AI', d: '44 prompts across the BA lifecycle, in UK and US editions, with junior BA versions.', li: ['Context block for any AI tool', 'Prompts from discovery to evaluation', 'Guardrails and a quality checklist'], link: 'prompts.html' }
+  ];
+  const mk = window.evMark;
+  document.getElementById('prods').innerHTML = prods.map(p => `
+    <article class="card prod">
+      <div class="cover">
+        <div class="lg">${mk(14, '#fff', '#fff', '#3FC1C3')}evolve<span>BA</span></div>
+        <div><small>BA toolkit · ${p.k}</small><br><strong>${p.t}</strong></div>
+      </div>
+      <div class="body">
+        <p>${p.d}</p>
+        <ul>${p.li.map(x => `<li>${x}</li>`).join('')}</ul>
+        ${p.link ? `<a class="more" href="${p.link}">Browse the prompts free online →</a>` : `<span class="status">Download coming soon</span>`}
+      </div>
+    </article>`).join('');
+
+  const stages = ['All', 'Discovery', 'Stakeholders', 'Analysis', 'Requirements', 'Solutions'];
+  const tech = [
+    ['PESTLE', 'Scan political, economic, social, technological, legal and environmental factors', 'Discovery', 'Early, to understand the wider context'],
+    ['SWOT', 'Summarise strengths, weaknesses, opportunities and threats', 'Discovery', 'Strategy work and options framing'],
+    ['Problem statement', 'Agree what problem you are solving, for whom, and what success looks like', 'Discovery', 'Before anyone discusses solutions'],
+    ['Context diagram', 'Show the scope boundary and the information flowing in and out', 'Discovery', 'When scope is fuzzy or keeps creeping'],
+    ['Stakeholder map (power/interest)', 'Decide how closely to manage each stakeholder', 'Stakeholders', 'At the start, then revisit as things change'],
+    ['RACI matrix', 'Make responsibility and decision rights explicit', 'Stakeholders', 'When ownership is unclear or contested'],
+    ['Interviews', 'Explore one person’s view, workarounds and pain points in depth', 'Discovery', 'Early elicitation and sensitive topics'],
+    ['Workshops', 'Build shared understanding and agreement with a group', 'Discovery', 'When decisions need several people in the room'],
+    ['5 Whys', 'Dig past symptoms to a likely root cause', 'Analysis', 'When the stated problem may be a symptom'],
+    ['Fishbone (Ishikawa)', 'Organise many possible causes into categories', 'Analysis', 'Complex problems with several contributing causes'],
+    ['Process mapping (BPMN / swimlanes)', 'Make the current or future way of working visible', 'Analysis', 'Any process change, before and after'],
+    ['Gap analysis', 'Compare current and target states and plan the actions to close the gap', 'Analysis', 'Moving from findings to a change plan'],
+    ['Customer journey map', 'See the experience through the customer’s eyes, stage by stage', 'Analysis', 'Service design and customer-facing change'],
+    ['MoSCoW', 'Prioritise requirements as must, should, could or won’t have this time', 'Requirements', 'Scoping a release or backlog'],
+    ['User stories + Gherkin', 'Capture needs from the user’s point of view with testable acceptance criteria', 'Requirements', 'Agile delivery'],
+    ['Use cases', 'Describe how actors interact with a system to reach a goal, including alternatives', 'Requirements', 'System behaviour with many paths and exceptions'],
+    ['Data modelling / data dictionary', 'Define the entities, attributes and rules the solution needs', 'Requirements', 'New systems, reports and migrations'],
+    ['Traceability matrix', 'Link objectives to requirements to tests', 'Requirements', 'Before sign-off and during testing'],
+    ['Options appraisal + weighted scoring', 'Compare genuinely different options transparently', 'Solutions', 'Before recommending a solution'],
+    ['Business case (five-case model)', 'Make the strategic, economic, commercial, financial and management case', 'Solutions', 'Seeking investment approval'],
+    ['Pre-mortem', 'Imagine failure in advance and act on the warning signs now', 'Solutions', 'Before committing significant resource'],
+    ['Benefits map', 'Link the change to measurable benefits and owners', 'Solutions', 'Business case through to post go-live review']
+  ];
+  const fl = document.getElementById('techFilter'), rows = document.getElementById('techRows');
+  let cur = 'All';
+  const draw = () => {
+    rows.innerHTML = tech.filter(r => cur === 'All' || r[2] === cur).map(r =>
+      `<tr><td>${r[0]}<br><span class="st">${r[2]}</span></td><td>${r[1]}</td><td>${r[3]}</td></tr>`).join('');
+    for (const c of rows.querySelectorAll('td')) { c.dataset.l = ['Technique', 'Use it to', 'When'][c.cellIndex]; }
+    fl.innerHTML = stages.map(s => `<button type="button" aria-pressed="${s === cur}">${s}</button>`).join('');
+  };
+  fl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = b.textContent; draw(); } });
+  draw();
+}
+</script>
+</body>
+</html>

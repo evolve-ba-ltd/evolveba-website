@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BA training programme: EvolveBA</title>
+<meta name="claude:search" content="The EvolveBA business analysis training programme page: 21 modules in five stages, from foundations and discovery to requirements, solutions and professional practice, ending in a capstone case study. Shown as a rising staircase of stages with module cards. Like an online course syllabus.">
+<meta name="description" content="A five-stage business analysis training programme: 21 practical modules and a capstone case study, from the BA role to AI, data and getting your first BA job.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='28' width='11' height='17' rx='2.5' fill='%2314254A'/%3E%3Crect x='18.5' y='17' width='11' height='28' rx='2.5' fill='%2314254A'/%3E%3Crect x='34' y='4' width='11' height='41' rx='2.5' fill='%230F8B8D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.stats{display:flex;gap:clamp(20px,5vw,56px);flex-wrap:wrap;margin-top:28px}
+.stats b{display:block;font:800 clamp(32px,4vw,44px)/1 var(--head);color:var(--teal-on-navy)}
+.stats span{font-size:15px;color:#C9D4E3}
+.stage{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(20px,4vw,48px);padding:clamp(40px,5vw,64px) 0;border-bottom:1px solid var(--line)}
+.stage:last-child{border-bottom:0}
+@media(max-width:860px){.stage{grid-template-columns:1fr}}
+.stage aside{display:flex;flex-direction:column;gap:12px}
+.stage .num{display:flex;align-items:flex-end;gap:5px;height:64px}
+.stage .num i{width:16px;border-radius:4px 4px 0 0;background:var(--line)}
+.stage .num i.on{background:var(--navy)}
+:root[data-theme=dark] .stage .num i.on{background:#3d5a94}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stage .num i.on{background:#3d5a94}}
+.stage .num i.top{background:var(--teal)!important}
+.stage aside p{color:var(--slate);margin:0}
+.mods{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.mod{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.mod h3{font-size:17px;margin:0}
+.mod p{margin:0;color:var(--slate);font-size:15px}
+.cap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
+@media(max-width:860px){.cap{grid-template-columns:1fr}}
+.cap ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.formats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.formats div{border-top:4px solid var(--teal);padding-top:14px}
+.formats p{color:var(--slate);margin:0}
+</style>
+</head>
+<body>
+<header id="top"></header>
+
+<main>
+<section class="phero">
+  <div class="wrap">
+    <span class="kicker">Training programme</span>
+    <h1>From aspiring analyst to confident practitioner</h1>
+    <p class="lede">A complete, practical business analysis programme in five stages. Each module explains what the technique is, why it matters and how to do it, with a worked example, exercises and a checklist.</p>
+    <div class="stats">
+      <div><b>21</b><span>modules</span></div>
+      <div><b>5</b><span>stages</span></div>
+      <div><b>1</b><span>capstone case study</span></div>
+    </div>
+  </div>
+  <svg class="steps" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="28" width="11" height="17" rx="2.5" fill="#1E3563"/><rect x="18.5" y="17" width="11" height="28" rx="2.5" fill="#1E3563"/><rect x="34" y="4" width="11" height="41" rx="2.5" fill="#0F8B8D"/></svg>
+</section>
+
+<nav class="jump" aria-label="Stages"><div class="wrap" id="jump"></div></nav>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap" id="stages"></div>
+</section>
+
+<section class="band navy" id="capstone">
+  <div class="wrap cap">
+    <div>
+      <span class="kicker">Capstone</span>
+      <h2>Stanbridge College enrolment case study</h2>
+      <p class="lede">Put the whole programme to work on one realistic case. Stanbridge College, a further education college in the English Midlands, is losing too many students between accepting a place and starting their course. Working from a case pack of interviews, process notes, data and costs, you take the problem from first investigation to a recommended solution, requirements and a plan for change.</p>
+      <p class="muted">An assessment rubric and model answers let you check your work, and each stage points to the toolkit template to use.</p>
+    </div>
+    <ol>
+      <li><strong>Context:</strong> PESTLE, SWOT and a problem statement</li>
+      <li><strong>Stakeholders:</strong> map, register, RACI and engagement approach</li>
+      <li><strong>Investigation:</strong> interview questions, root causes and an as-is process map</li>
+      <li><strong>Journey and data:</strong> a current-state journey map and analysis of the enrolment data</li>
+      <li><strong>Requirements:</strong> user stories with acceptance criteria, NFRs and a data model</li>
+      <li><strong>Options:</strong> weighted scoring, costs and benefits, and a recommendation</li>
+      <li><strong>Change:</strong> impact assessment, to-be process and benefits map</li>
+      <li><strong>Recommendation:</strong> a two-page report and a 10-minute presentation to the principal</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>Ways to learn</h2>
+    <p class="lede" style="margin-bottom:28px">The programme is being released in stages. Join the email list to hear first.</p>
+    <div class="formats">
+      <div><h3>Single modules</h3><p>Pick the topics you need now, as PDF and Word downloads.</p></div>
+      <div><h3>Stage bundles</h3><p>All the modules in a stage, plus the related toolkit templates.</p></div>
+      <div><h3>Books</h3><p><em>Business Analysis Foundations</em> and <em>Business Analysis in Practice</em>, in ebook and paperback.</p></div>
+      <div><h3>Online course</h3><p>Short videos, quizzes, the full toolkit and the capstone, with an option for written feedback.</p></div>
+    </div>
+    <div class="btns"><a class="btn primary" href="index.html#starter">Get the free career starter pack</a></div>
+  </div>
+</section>
+</main>
+
+<footer id="foot"></footer>
+<script src="js/site.js"></script>
+<script>
+{
+  const stages = [
+    { n: 'Foundations', d: 'What a business analyst does, the mindset that makes a good one, and the business context every piece of analysis sits in.', m: [
+      ['The BA Role and Mindset', 'What BAs do, where they fit in a project and the habits of curiosity, challenge and neutrality.'],
+      ['Business Context and Strategy Analysis', 'Read an organisation’s strategy and environment with PESTLE, SWOT and business model thinking.'],
+      ['Stakeholder Analysis and Management', 'Find everyone affected, map power and interest, and plan how to engage each group.']
+    ]},
+    { n: 'Discovery and analysis', d: 'Find out what is really going on: gather information, run sessions, get to root causes and make processes visible.', m: [
+      ['Elicitation Techniques', 'Interviews, observation, surveys, document analysis and more, and how to choose between them.'],
+      ['Facilitating Workshops', 'Plan, run and follow up workshops that reach decisions, including handling difficult dynamics.'],
+      ['Investigating the Problem', 'Problem statements, 5 Whys and fishbone analysis to separate symptoms from causes.'],
+      ['Process Modelling', 'Map as-is and to-be processes with swimlanes and find waste, delays and handoffs.'],
+      ['BPMN 2.0', 'The standard notation for process models: events, activities, gateways and pools, used well.']
+    ]},
+    { n: 'Requirements and modelling', d: 'Turn needs into clear, testable requirements and the models that make them precise.', m: [
+      ['Requirements Engineering', 'Elicit, write, prioritise, validate and manage requirements, with traceability throughout.'],
+      ['User Stories and Acceptance Criteria', 'Write INVEST user stories with Gherkin acceptance criteria, and split them well.'],
+      ['Use Cases and UML Basics', 'Use case diagrams and descriptions, plus the UML diagrams BAs meet most often.'],
+      ['Data Modelling for BAs', 'Entities, relationships and data dictionaries, explained for analysts rather than developers.']
+    ]},
+    { n: 'Solutions and delivery', d: 'Choose the right solution, make the case for it, and see it through delivery, testing and adoption.', m: [
+      ['Options and the Business Case', 'Generate real options, score them fairly and build a five-case business case.'],
+      ['The BA in Agile Delivery', 'The BA’s role in Scrum and agile teams: backlogs, refinement and working with product owners.'],
+      ['Testing and UAT for BAs', 'Plan user acceptance testing, write test scenarios and manage defects to sign-off.'],
+      ['Business Change and Benefits', 'Plan for people-side change, adoption and the benefits the change is meant to deliver.']
+    ]},
+    { n: 'Professional practice', d: 'The skills that turn good analysis into influence, and the career steps that come next.', m: [
+      ['Communication and Influencing', 'Shape the message for each audience, tell the story and handle challenge with confidence.'],
+      ['AI for Business Analysts', 'Use generative AI safely and well across the BA lifecycle, with guardrails and good prompts.'],
+      ['Data Analysis for BAs', 'Ask good questions of data, spot quality issues and present findings with clear charts.'],
+      ['Customer Journey Mapping and Service Design', 'Map the end-to-end experience and design services around real user needs.'],
+      ['Getting Your First BA Role', 'Routes into business analysis, building evidence, CVs, interviews and your first 90 days.']
+    ]}
+  ];
+  let k = 0;
+  document.getElementById('jump').innerHTML = stages.map((s, i) => `<a href="#stage-${i + 1}">${i + 1}. ${s.n}</a>`).join('') + '<a href="#capstone">Capstone</a>';
+  document.getElementById('stages').innerHTML = stages.map((s, i) => `
+    <div class="stage" id="stage-${i + 1}">
+      <aside>
+        <div class="num" aria-hidden="true">${[0, 1, 2, 3, 4].map(j => `<i class="${j <= i ? 'on' : ''}${j === i ? ' top' : ''}" style="height:${20 + j * 20}%"></i>`).join('')}</div>
+        <span class="kicker" style="margin:0">Stage ${i + 1} · ${s.m.length} modules</span>
+        <h2 style="margin:0">${s.n}</h2>
+        <p>${s.d}</p>
+      </aside>
+      <div class="mods">${s.m.map(([t, d]) => `<article class="mod"><span class="tag">Module ${++k}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
+    </div>`).join('');
+}
+</script>
+</body>
+</html>

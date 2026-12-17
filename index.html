@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvolveBA: resources for business analysts</title>
+<meta name="claude:search" content="The EvolveBA website home page: free, practical resources for aspiring and junior business analysts. Visitors find a BA toolkit, a five-stage training programme, an AI prompt library and a directory of useful BA tools. Navy and teal design with a rising-steps logo, like a professional training provider's site.">
+<meta name="description" content="Practical, plain-English resources for business analysts: templates, training modules, AI prompts and the best BA tools, from EvolveBA.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='28' width='11' height='17' rx='2.5' fill='%2314254A'/%3E%3Crect x='18.5' y='17' width='11' height='28' rx='2.5' fill='%2314254A'/%3E%3Crect x='34' y='4' width='11' height='41' rx='2.5' fill='%230F8B8D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:end;padding-top:clamp(40px,6vw,80px)}
+.hero h1{color:#fff;max-width:14ch}
+.hero .lede{color:#C9D4E3}
+.hero-copy{padding-bottom:clamp(40px,6vw,80px)}
+.ladder{display:flex;align-items:flex-end;gap:clamp(6px,1.2vw,14px);height:clamp(300px,40vw,440px)}
+.ladder a{flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;padding:14px 12px;border-radius:12px 12px 0 0;background:#1E3563;color:#fff;text-decoration:none;transition:background .15s}
+.ladder a:hover{background:#27427a;color:#fff}
+.ladder a:last-child{background:var(--teal)}
+.ladder a:last-child:hover{background:#12a0a2}
+.ladder b{font:800 clamp(22px,2.6vw,32px)/1 var(--head);color:var(--teal-on-navy)}
+.ladder a:last-child b{color:#fff}
+.ladder span{font:600 clamp(12px,1.2vw,15px)/1.25 var(--body)}
+.ladder small{font-size:13px;color:#B8C4D6;line-height:1.3}
+.ladder a:last-child small{color:#E6F2F2}
+@media(max-width:1200px){.ladder small{display:none}}
+.ladder-cap{display:none;font-size:14px;color:#B8C4D6;margin:0;padding:12px 0 20px}
+@media(max-width:560px){.ladder span{display:none}.ladder-cap{display:block}.ladder{height:200px}}
+@media(max-width:960px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-copy{padding-bottom:0}
+  .ladder small{display:none}
+  .ladder{height:260px}
+}
+.sample{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sample header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:var(--mist);flex-wrap:wrap}
+.sample pre{margin:0;padding:20px;font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;color:var(--ink)}
+.copy{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--teal);background:var(--card);color:var(--teal-text);font:600 14px var(--body);cursor:pointer}
+.copy:hover{background:var(--teal);color:#fff}
+.starter{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:800px){.starter{grid-template-columns:1fr}}
+.starter ul{padding-left:20px;margin:0 0 1em}
+.starter li{margin-bottom:6px}
+.signup{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:24px;display:grid;gap:12px}
+.signup input{width:100%;background:#fff;color:#14254A;border-color:#fff}
+.signup .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:#C9D4E3}
+.signup .check input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
+.signup .note{font-size:14px;color:#9FB0C8;margin:0}
+#signupMsg{font-weight:600;color:var(--teal-on-navy);margin:0}
+.principles{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.principles div{border-top:4px solid var(--teal);padding-top:16px}
+.principles p{color:var(--slate);margin:0}
+</style>
+</head>
+<body>
+<header id="top"></header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="kicker">Business analysis resources</span>
+      <h1>Grow your analysis, step by step.</h1>
+      <p class="lede">Templates, training, AI prompts and the best tools for business analysts, in one place. Written in plain English for aspiring and junior BAs, and useful for anyone who wants to sharpen their practice.</p>
+      <div class="btns">
+        <a class="btn primary" href="training.html">Explore the training</a>
+        <a class="btn ghost" href="prompts.html">Browse 44 AI prompts</a>
+      </div>
+    </div>
+    <div>
+      <nav class="ladder" aria-label="The five training stages">
+        <a href="training.html#stage-1" style="height:36%"><b>1</b><span>Foundations</span><small>The role, context and stakeholders</small></a>
+        <a href="training.html#stage-2" style="height:52%"><b>2</b><span>Discovery</span><small>Elicitation, workshops and process</small></a>
+        <a href="training.html#stage-3" style="height:68%"><b>3</b><span>Requirements</span><small>Stories, use cases and data</small></a>
+        <a href="training.html#stage-4" style="height:84%"><b>4</b><span>Solutions</span><small>Business case, agile, testing, change</small></a>
+        <a href="training.html#stage-5" style="height:100%"><b>5</b><span>Practice</span><small>Influence, AI, data, journeys, career</small></a>
+      </nav>
+      <p class="ladder-cap">Five stages: Foundations, Discovery, Requirements, Solutions and Practice.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="shead">
+      <div><h2>Everything a BA needs to get going</h2>
+      <p class="lede">Four places to start, depending on what you're working on today.</p></div>
+    </div>
+    <div class="grid four">
+      <a class="card" href="toolkit.html">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></div>
+        <h3>BA toolkit</h3>
+        <p>Ready-to-use templates for BRDs, discovery, process and gap analysis, registers and business cases, plus a techniques cheat sheet.</p>
+        <span class="more">See the toolkit →</span>
+      </a>
+      <a class="card" href="training.html">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></div>
+        <h3>Training modules</h3>
+        <p>21 modules in five stages, from the BA role and mindset to AI, data and landing your first BA job, with a capstone case study.</p>
+        <span class="more">View the programme →</span>
+      </a>
+      <a class="card" href="prompts.html">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg></div>
+        <h3>AI prompt library</h3>
+        <p>44 tested prompts across the BA lifecycle that work in ChatGPT, Claude, Gemini and Copilot. Search, copy and adapt.</p>
+        <span class="more">Find a prompt →</span>
+      </a>
+      <a class="card" href="resources.html">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+        <h3>BA tools &amp; links</h3>
+        <p>Hand-picked tools for diagramming, requirements, prototyping and data, plus standards, guides and professional bodies.</p>
+        <span class="more">Open the directory →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap grid two" style="align-items:center;gap:clamp(24px,5vw,64px)">
+    <div>
+      <span class="kicker">Try one now</span>
+      <h2>Find the real problem before anyone talks solutions</h2>
+      <p class="lede">Every prompt in the library follows the same structure: a role, the context, the task, the output format and a quality check. That's what makes it work across AI tools. Here's one of the most useful.</p>
+      <a class="btn primary" href="prompts.html">See all 44 prompts</a>
+    </div>
+    <div class="sample">
+      <header><strong>1.1 Sharpen the problem statement</strong><button class="copy" data-copy="#samplePrompt">Copy prompt</button></header>
+<pre id="samplePrompt">Act as a senior business analyst. Here is the request I have received from the business:
+
+[paste the request, email or brief]
+
+1. Rewrite it as a clear problem statement using the format: "The problem of [X] affects [who], the impact of which is [Y]. A successful solution would [Z]."
+2. Separate what is a genuine problem from what is a pre-decided solution.
+3. List the assumptions hidden in the request.
+4. Give me 5 questions I should ask the sponsor to confirm the real problem.</pre>
+    </div>
+  </div>
+</section>
+
+<section class="band navy" id="starter">
+  <div class="wrap starter">
+    <div>
+      <span class="kicker">Free for new subscribers</span>
+      <h2>Get the BA career starter pack</h2>
+      <p class="lede">Thinking about a move into business analysis, or new to the role? Join the EvolveBA email list and get:</p>
+      <ul>
+        <li>The <strong>Getting Your First BA Role</strong> module as a PDF</li>
+        <li>A one-page <strong>BA skills audit</strong> sheet to find your strengths and gaps</li>
+        <li>A short, useful email each fortnight with techniques, templates and tips</li>
+      </ul>
+    </div>
+    <form class="signup" id="signup" novalidate>
+      <label for="email">Your email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label class="check"><input id="consent" type="checkbox" required> I agree to receive emails from EvolveBA. I can unsubscribe at any time.</label>
+      <button class="btn primary" type="submit">Send me the starter pack</button>
+      <p id="signupMsg" role="status" aria-live="polite"></p>
+      <p class="note">We'll only use your email to send EvolveBA updates. Unsubscribe at any time.</p>
+    </form>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>How EvolveBA works</h2>
+    <p class="lede" style="margin-bottom:32px">Every resource explains what a technique is, why we use it and how to do it, with worked examples you can follow.</p>
+    <div class="principles">
+      <div><h3>Practical first</h3><p>Templates and examples you can use on Monday morning, not theory for its own sake.</p></div>
+      <div><h3>Plain English</h3><p>No jargon without an explanation. UK spelling throughout, with US editions of the prompt library.</p></div>
+      <div><h3>Step by step</h3><p>Five stages that build on each other, so you always know what to learn next.</p></div>
+      <div><h3>AI with judgement</h3><p>Use AI to speed up the routine work, and keep the thinking, relationships and challenge human.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="foot"></footer>
+<script src="js/site.js"></script>
+<script>
+{
+  /* Email sign-up. Connect this to your email provider (for example Payhip or Mailchimp)
+     by setting SIGNUP_URL to the provider's form endpoint. Until then the form says so. */
+  const SIGNUP_URL = '';
+  const f = document.getElementById('signup'), msg = document.getElementById('signupMsg');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const em = document.getElementById('email'), ok = document.getElementById('consent');
+    if (!/^\S+@\S+\.\S+$/.test(em.value)) { msg.textContent = 'Please enter a valid email address.'; em.focus(); return; }
+    if (!ok.checked) { msg.textContent = 'Please tick the box to agree to receive emails.'; ok.focus(); return; }
+    if (!SIGNUP_URL) { msg.textContent = 'Sign-up isn’t connected yet: the starter pack launches soon.'; return; }
+    f.action = SIGNUP_URL; f.method = 'post'; f.submit();
+  });
+}
+</script>
+</body>
+</html>

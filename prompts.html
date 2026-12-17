@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI prompts for business analysts: EvolveBA</title>
+<meta name="claude:search" content="The EvolveBA AI prompt library for business analysts: 44 copy-ready prompts across nine stages of the BA lifecycle, with a search box, topic filters, a reusable context block, tips for ChatGPT, Claude, Gemini and Copilot, and guardrails for using AI responsibly. Like a searchable prompt cookbook.">
+<meta name="description" content="44 copy-ready AI prompts for business analysts, from discovery to evaluation. Works in ChatGPT, Claude, Gemini and Microsoft Copilot.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='28' width='11' height='17' rx='2.5' fill='%2314254A'/%3E%3Crect x='18.5' y='17' width='11' height='28' rx='2.5' fill='%2314254A'/%3E%3Crect x='34' y='4' width='11' height='41' rx='2.5' fill='%230F8B8D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>
+.howto{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));counter-reset:s;margin:0;padding:0;list-style:none}
+.howto li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.howto li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--teal);color:#fff;font:800 16px var(--head);margin-bottom:10px}
+.howto b{display:block;margin-bottom:4px}
+.howto span{color:var(--slate);font-size:15px}
+.codebox{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.codebox header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;background:var(--mist);flex-wrap:wrap}
+.codebox pre{margin:0;padding:18px;font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;color:var(--ink)}
+.copy{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--teal);background:var(--card);color:var(--teal-text);font:600 14px var(--body);cursor:pointer}
+.copy:hover{background:var(--teal);color:#fff}
+.ctx{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:900px){.ctx{grid-template-columns:1fr}}
+.tools{display:grid;gap:10px}
+.tools div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tools b{font-weight:600}
+.tools span{color:var(--slate);font-size:15px}
+.finder{position:static;background:var(--bg);padding:16px 0;border-bottom:1px solid var(--line);z-index:9}
+@media(min-width:900px){.finder{position:sticky;top:68px}}
+.finder .wrap{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.finder input{flex:1 1 260px}
+.finder select{flex:0 1 300px}
+.count{font-size:14px;color:var(--slate);flex:none}
+.sec{padding-top:40px}
+.sec>p{color:var(--slate);max-width:70ch}
+.sec h2 small{display:block;font:600 15px var(--body);color:var(--teal-text);margin-bottom:6px;letter-spacing:0}
+.plist{display:grid;gap:12px}
+details.p{background:var(--card);border:1px solid var(--line);border-radius:12px}
+details.p[open]{border-color:var(--teal)}
+details.p summary{cursor:pointer;list-style:none;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:start;min-height:44px}
+details.p summary::-webkit-details-marker{display:none}
+details.p .id{font:800 15px var(--head);color:var(--teal-text);padding-top:2px}
+details.p .t{font-weight:600}
+details.p .u{grid-column:2;color:var(--slate);font-size:15px}
+details.p .chev{grid-row:1/3;grid-column:3;color:var(--slate);transition:transform .15s;font-size:18px}
+details.p[open] .chev{transform:rotate(90deg)}
+details.p .inner{padding:0 18px 18px}
+details.p .inner .codebox{border-radius:10px}
+mark{background:#ffe58a;color:#14254A;border-radius:2px}
+.none{padding:40px 0;color:var(--slate);display:none}
+.guard{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.guard div{border-left:4px solid var(--teal-on-navy);padding-left:16px}
+.guard p{margin:0;color:#C9D4E3}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks li::before{content:"";flex:none;width:20px;height:20px;border:2px solid var(--teal);border-radius:5px;margin-top:2px}
+</style>
+</head>
+<body>
+<header id="top"></header>
+
+<main>
+<section class="phero">
+  <div class="wrap">
+    <span class="kicker">AI prompt library</span>
+    <h1>44 prompts that make AI a better BA assistant</h1>
+    <p class="lede">AI doesn't replace the business analyst. It speeds up the routine work so you have more time for judgement, relationships and challenge. Every prompt here works as written in ChatGPT, Claude, Gemini, Microsoft Copilot and other major AI tools.</p>
+    <div class="btns"><a class="btn primary" href="#library">Find a prompt</a><a class="btn ghost" href="#context">Copy the context block</a></div>
+  </div>
+  <svg class="steps" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="28" width="11" height="17" rx="2.5" fill="#1E3563"/><rect x="18.5" y="17" width="11" height="28" rx="2.5" fill="#1E3563"/><rect x="34" y="4" width="11" height="41" rx="2.5" fill="#0F8B8D"/></svg>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>How to use this library</h2>
+    <p class="lede" style="margin-bottom:24px">Every prompt uses the same structure: a role for the AI, the context, the task, the output format and a quality check. That structure is what makes prompts portable between tools.</p>
+    <ol class="howto">
+      <li><b>Set the context</b><span>Start each new conversation with the context block below. You only paste it once.</span></li>
+      <li><b>Fill the brackets</b><span>Replace everything in [square brackets] with your own details. Specific beats general.</span></li>
+      <li><b>Add your material</b><span>Paste or attach notes, transcripts or process descriptions after the prompt.</span></li>
+      <li><b>Iterate</b><span>Treat the first answer as a draft: “go deeper on point 3”, “what have you assumed?”</span></li>
+      <li><b>Verify</b><span>You remain accountable for the analysis. Check it before you use it.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="context">
+  <div class="wrap ctx">
+    <div>
+      <h2>The context block</h2>
+      <p class="lede">Paste this at the start of every conversation. It gives the AI the background a colleague would need.</p>
+      <div class="codebox"><header><strong>Context block</strong><button class="copy" data-copy="#ctxText">Copy</button></header><pre id="ctxText"></pre></div>
+    </div>
+    <div>
+      <h3 style="margin-top:8px">Tips for each tool</h3>
+      <div class="tools">
+        <div><b>ChatGPT</b><span>Save the context block in a Project or as custom instructions so you don't repeat it.</span></div>
+        <div><b>Claude</b><span>Create a Project and add the context block and key documents as project knowledge.</span></div>
+        <div><b>Gemini</b><span>Use a Gem with the context block as its instructions for repeat work.</span></div>
+        <div><b>Microsoft Copilot</b><span>Reference files in your Microsoft 365 tenant directly, for example “using /[file name]”.</span></div>
+        <div><b>Any tool</b><span>Check your organisation's AI policy before pasting internal documents.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="finder" id="library">
+  <div class="wrap">
+    <label for="q" class="sr" style="position:absolute;left:-9999px">Search prompts</label>
+    <input id="q" type="search" placeholder="Search prompts, e.g. RACI, workshop, Gherkin" autocomplete="off">
+    <label for="cat" style="position:absolute;left:-9999px">Filter by stage</label>
+    <select id="cat"><option value="">All stages</option></select>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+</div>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div id="lib"></div>
+    <p class="none" id="none">No prompts match that search. Try a broader word, such as “stakeholder” or “process”.</p>
+  </div>
+</section>
+
+<section class="band navy" id="guardrails">
+  <div class="wrap">
+    <span class="kicker">Using AI responsibly as a BA</span>
+    <h2>AI makes a good BA faster. It doesn't make an unchecked output correct.</h2>
+    <p class="lede" style="margin-bottom:32px">You stay accountable for every piece of analysis you share.</p>
+    <div class="guard">
+      <div><h3>Protect data</h3><p>Don't paste personal, customer or commercially sensitive information into tools your organisation hasn't approved. Anonymise first, using roles instead of names.</p></div>
+      <div><h3>Follow your AI policy</h3><p>Check which tools are approved and whether enterprise versions with data protection are available.</p></div>
+      <div><h3>Verify facts</h3><p>AI can produce confident but wrong statements, made-up regulations and invented figures. Check against a primary source.</p></div>
+      <div><h3>Keep the human work human</h3><p>Building trust, reading the room, negotiating and making judgement calls remain the BA's job.</p></div>
+      <div><h3>Be transparent</h3><p>Tell colleagues when a deliverable was drafted with AI support, in line with your team's norms.</p></div>
+      <div><h3>Watch for bias</h3><p>Check outputs that affect people, such as customers, staff or vulnerable groups, for unfair assumptions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid two" style="gap:clamp(24px,5vw,64px);align-items:start">
+    <div>
+      <h2>Quality checklist before you use an AI output</h2>
+      <ul class="checks">
+        <li>Does it answer the question I actually asked?</li>
+        <li>Have I checked every fact, figure and reference against a source?</li>
+        <li>Are assumptions clearly labelled and validated with stakeholders?</li>
+        <li>Is anything missing that I know from context the AI didn't have?</li>
+        <li>Would I be comfortable defending this in front of the sponsor?</li>
+        <li>Is it written in my voice and suitable for the audience?</li>
+        <li>Have I removed any sensitive data before sharing?</li>
+      </ul>
+    </div>
+    <div>
+      <h2>A follow-up that works with every prompt</h2>
+      <div class="codebox"><header><strong>Follow-up prompt</strong><button class="copy" data-copy="#fuText">Copy</button></header><pre id="fuText"></pre></div>
+      <p class="muted" style="margin-top:20px">Want the full library as a document, with a junior BA edition and a US English version? It's part of the <a href="toolkit.html">BA toolkit</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="foot"></footer>
+<script src="js/prompts.js"></script>
+<script src="js/site.js"></script>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  document.getElementById('ctxText').textContent = window.PROMPT_CONTEXT;
+  document.getElementById('fuText').textContent = window.PROMPT_FOLLOWUP;
+
+  const data = window.PROMPTS, lib = document.getElementById('lib'), q = document.getElementById('q'),
+        cat = document.getElementById('cat'), count = document.getElementById('count'), none = document.getElementById('none');
+  const total = data.reduce((n, s) => n + s[2].length, 0);
+  cat.innerHTML += data.map((s, i) => `<option value="${i}">${i + 1}. ${esc(s[0])}</option>`).join('');
+
+  const hl = (text, term) => {
+    const t = esc(text);
+    if (!term) return t;
+    const re = new RegExp('(' + esc(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    return t.replace(re, '<mark>$1</mark>');
+  };
+
+  const draw = () => {
+    const term = q.value.trim(), lc = term.toLowerCase(), c = cat.value;
+    let shown = 0;
+    lib.innerHTML = data.map((s, i) => {
+      if (c !== '' && +c !== i) return '';
+      const ps = s[2].filter(p => !lc || (p[1] + ' ' + p[2] + ' ' + p[3]).toLowerCase().includes(lc));
+      if (!ps.length) return '';
+      shown += ps.length;
+      return `<section class="sec" id="stage-${i + 1}">
+        <h2><small>${ps.length} prompt${ps.length > 1 ? 's' : ''}</small>${i + 1}. ${esc(s[0])}</h2>
+        <p>${esc(s[1])}</p>
+        <div class="plist">${ps.map(p => `
+          <details class="p"${lc ? ' open' : ''}>
+            <summary><span class="id">${p[0]}</span><span class="t">${hl(p[1], term)}</span><span class="u">Use when ${hl(p[2], term)}</span><span class="chev" aria-hidden="true">›</span></summary>
+            <div class="inner"><div class="codebox"><header><strong>Prompt ${p[0]}</strong><button class="copy" data-copy="#p${p[0].replace('.', '-')}">Copy prompt</button></header><pre id="p${p[0].replace('.', '-')}">${hl(p[3], term)}</pre></div></div>
+          </details>`).join('')}</div>
+      </section>`;
+    }).join('');
+    count.textContent = `Showing ${shown} of ${total}`;
+    none.style.display = shown ? 'none' : 'block';
+  };
+  q.addEventListener('input', draw);
+  cat.addEventListener('change', draw);
+  draw();
+}
+</script>
+</body>
+</html>
