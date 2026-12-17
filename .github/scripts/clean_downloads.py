@@ -1,10 +1,11 @@
-"""Clean the template downloads and rebuild the all-templates zip.
+"""Clean the free downloads and rebuild the download-all zips.
 
-Runs on GitHub whenever a file in downloads/templates changes.
+Runs on GitHub whenever a file in downloads/templates or downloads/modules changes.
 - Word and Excel files: author and "last modified by" become EvolveBA;
   company/manager are cleared; any link to a template on the author's PC is removed.
 - PDFs: author becomes EvolveBA and any embedded XMP metadata is removed.
-- downloads/evolveba-ba-toolkit.zip is rebuilt from the templates folder.
+- downloads/evolveba-ba-toolkit.zip and downloads/evolveba-ba-training-modules.zip are
+  rebuilt from their folders.
 Files are only rewritten when something actually changes.
 """
 import io
@@ -16,8 +17,11 @@ import zipfile
 import pikepdf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TEMPLATES = os.path.join(ROOT, "downloads", "templates")
-ZIP_PATH = os.path.join(ROOT, "downloads", "evolveba-ba-toolkit.zip")
+# (folder, zip file, page whose download buttons point at the folder)
+SETS = [
+    ("templates", "evolveba-ba-toolkit.zip", "toolkit.html"),
+    ("modules", "evolveba-ba-training-modules.zip", "training.html"),
+]
 OWNER = "EvolveBA"
 FIXED_TIME = (2025, 1, 1, 0, 0, 0)  # stable timestamps so the zip only changes when content does
 
@@ -86,11 +90,11 @@ def clean_pdf(path):
     return changed
 
 
-def build_zip():
+def build_zip(folder, zip_path):
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-        for name in sorted(os.listdir(TEMPLATES)):
-            full = os.path.join(TEMPLATES, name)
+        for name in sorted(os.listdir(folder)):
+            full = os.path.join(folder, name)
             if not os.path.isfile(full) or name.startswith("."):
                 continue
             info = zipfile.ZipInfo(name, FIXED_TIME)
@@ -99,32 +103,36 @@ def build_zip():
             with open(full, "rb") as f:
                 z.writestr(info, f.read())
     new = buf.getvalue()
-    old = open(ZIP_PATH, "rb").read() if os.path.exists(ZIP_PATH) else b""
+    old = open(zip_path, "rb").read() if os.path.exists(zip_path) else b""
     if new != old:
-        with open(ZIP_PATH, "wb") as f:
+        with open(zip_path, "wb") as f:
             f.write(new)
         return True
     return False
 
 
 def main():
-    toolkit = open(os.path.join(ROOT, "toolkit.html"), encoding="utf-8").read()
-    for name in sorted(os.listdir(TEMPLATES)):
-        full = os.path.join(TEMPLATES, name)
-        ext = name.rsplit(".", 1)[-1].lower()
-        if ext in ("docx", "xlsx"):
-            changed = clean_office(full)
-        elif ext == "pdf":
-            changed = clean_pdf(full)
-        else:
+    for sub, zip_name, page_name in SETS:
+        folder = os.path.join(ROOT, "downloads", sub)
+        if not os.path.isdir(folder):
             continue
-        print(f"{name}: {'cleaned' if changed else 'already clean'}")
-        stem = name.rsplit(".", 1)[0]
-        if f"'{stem}'" not in toolkit:
-            # GitHub shows this as a warning on the run: the site has no button for this file
-            print(f"::warning file=downloads/templates/{name}::{name} is not linked from toolkit.html. "
-                  "Check the file name matches the one on the site exactly.")
-    print("zip:", "rebuilt" if build_zip() else "unchanged")
+        page = open(os.path.join(ROOT, page_name), encoding="utf-8").read()
+        for name in sorted(os.listdir(folder)):
+            full = os.path.join(folder, name)
+            ext = name.rsplit(".", 1)[-1].lower()
+            if ext in ("docx", "xlsx"):
+                changed = clean_office(full)
+            elif ext == "pdf":
+                changed = clean_pdf(full)
+            else:
+                continue
+            print(f"{sub}/{name}: {'cleaned' if changed else 'already clean'}")
+            stem = name.rsplit(".", 1)[0]
+            if name not in page and f"'{stem}'" not in page:
+                # GitHub shows this as a warning on the run: the site has no button for this file
+                print(f"::warning file=downloads/{sub}/{name}::{name} is not linked from {page_name}. "
+                      "Check the file name matches the one on the site exactly.")
+        print(f"{zip_name}:", "rebuilt" if build_zip(folder, os.path.join(ROOT, "downloads", zip_name)) else "unchanged")
 
 
 if __name__ == "__main__":

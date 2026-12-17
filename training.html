@@ -36,6 +36,12 @@
 .formats{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .formats div{border-top:4px solid var(--teal);padding-top:14px}
 .formats p{color:var(--slate);margin:0}
+.formats .btn{margin-top:14px}
+.mod .get{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;align-items:flex-start}
+.mod .get a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--teal-text);text-decoration:none}
+.mod .get a:hover{text-decoration:underline}
+.mod .get a svg{flex:none}
+.mod .get small{font-size:13px;color:var(--slate);padding-left:26px;margin-top:-6px}
 </style>
 </head>
 <body>
@@ -46,11 +52,12 @@
   <div class="wrap">
     <span class="kicker">Training programme</span>
     <h1>From aspiring analyst to confident practitioner</h1>
-    <p class="lede">A complete, practical business analysis programme in five stages. Each module explains what the technique is, why it matters and how to do it, with a worked example, exercises and a checklist.</p>
+    <p class="lede">A complete, practical business analysis programme in five stages. Each module explains what the technique is, why it matters and how to do it, with a worked example, exercises and a checklist. Every module is free to download as a PDF.</p>
     <div class="stats">
       <div><b>21</b><span>modules</span></div>
       <div><b>5</b><span>stages</span></div>
       <div><b>1</b><span>capstone case study</span></div>
+      <div><b>Free</b><span>PDF downloads</span></div>
     </div>
   </div>
   <svg class="steps" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="28" width="11" height="17" rx="2.5" fill="#1E3563"/><rect x="18.5" y="17" width="11" height="28" rx="2.5" fill="#1E3563"/><rect x="34" y="4" width="11" height="41" rx="2.5" fill="#0F8B8D"/></svg>
@@ -83,15 +90,14 @@
   </div>
 </section>
 
-<section class="band alt">
+<section class="band alt" id="download">
   <div class="wrap">
-    <h2>Ways to learn</h2>
-    <p class="lede" style="margin-bottom:28px">The programme is being released in stages.</p>
+    <h2>Download the programme</h2>
+    <p class="lede" style="margin-bottom:28px">Everything here is free, with no sign-up needed. Work through the stages in order, or start with the topics you need now.</p>
     <div class="formats">
-      <div><h3>Single modules</h3><p>Pick the topics you need now, as PDF and Word downloads.</p></div>
-      <div><h3>Stage bundles</h3><p>All the modules in a stage, plus the related toolkit templates.</p></div>
-      <div><h3>Books</h3><p><em>Business Analysis Foundations</em> and <em>Business Analysis in Practice</em>, in ebook and paperback.</p></div>
-      <div><h3>Online course</h3><p>Short videos, quizzes, the full toolkit and the capstone, with an option for written feedback.</p></div>
+      <div><h3>Single modules</h3><p>Download any module as a PDF from its card in the stages above.</p></div>
+      <div><h3>The whole programme</h3><p>All 21 modules in one zip file (13.4 MB).</p><a class="btn primary" href="downloads/evolveba-ba-training-modules.zip" download>Download all modules</a></div>
+      <div><h3>Templates to practise with</h3><p>The modules refer to the toolkit templates. They're free too, in Word, Excel and PDF.</p><a class="btn ghost" href="toolkit.html#templates">Get the templates</a></div>
     </div>
   </div>
 </section>
@@ -134,8 +140,16 @@
       ['Getting Your First BA Role', 'Routes into business analysis, building evidence, CVs, interviews and your first 90 days.']
     ]}
   ];
+  const files = {"01-the-ba-role-and-mindset.pdf":[19,510],"02-business-context-and-strategy-analysis.pdf":[27,1013],"03-stakeholder-analysis-and-management.pdf":[18,612],"04-elicitation-techniques.pdf":[19,521],"05-facilitating-workshops.pdf":[18,601],"06-investigating-the-problem.pdf":[19,780],"07-process-modelling.pdf":[18,503],"08-bpmn-2-0.pdf":[21,913],"09-requirements-engineering.pdf":[25,610],"10-user-stories-and-acceptance-criteria.pdf":[21,662],"11-use-cases-and-uml-basics.pdf":[22,739],"12-data-modelling-for-bas.pdf":[18,672],"13-options-and-the-business-case.pdf":[23,665],"14-the-ba-in-agile-delivery.pdf":[21,660],"15-testing-and-uat-for-bas.pdf":[22,596],"16-business-change-and-benefits.pdf":[20,681],"17-communication-and-influencing.pdf":[15,2826],"18-ai-for-business-analysts.pdf":[18,505],"19-data-analysis-for-bas.pdf":[22,687],"20-customer-journey-mapping-and-service-design.pdf":[21,787],"21-getting-your-first-ba-role.pdf":[22,656]};
+  const slug = t => t.toLowerCase().replace(/\./g, '-').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const kb = n => n >= 1000 ? (n / 1024).toFixed(1) + ' MB' : n + ' KB';
+  const dlIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>';
+  const getLink = (n, t) => {
+    const f = String(n).padStart(2, '0') + '-' + slug(t) + '.pdf', [pages, size] = files[f];
+    return `<div class="get"><a href="downloads/modules/${f}" download aria-label="Download module ${n}, ${t}, as a PDF">${dlIcon}Download PDF</a><small>${pages} pages · ${kb(size)}</small></div>`;
+  };
   let k = 0;
-  document.getElementById('jump').innerHTML = stages.map((s, i) => `<a href="#stage-${i + 1}">${i + 1}. ${s.n}</a>`).join('') + '<a href="#capstone">Capstone</a>';
+  document.getElementById('jump').innerHTML = stages.map((s, i) => `<a href="#stage-${i + 1}">${i + 1}. ${s.n}</a>`).join('') + '<a href="#capstone">Capstone</a><a href="#download">Download all</a>';
   document.getElementById('stages').innerHTML = stages.map((s, i) => `
     <div class="stage" id="stage-${i + 1}">
       <aside>
@@ -144,7 +158,7 @@
         <h2 style="margin:0">${s.n}</h2>
         <p>${s.d}</p>
       </aside>
-      <div class="mods">${s.m.map(([t, d]) => `<article class="mod"><span class="tag">Module ${++k}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}</div>
+      <div class="mods">${s.m.map(([t, d]) => `<article class="mod"><span class="tag">Module ${k + 1}</span><h3>${t}</h3><p>${d}</p>${getLink(++k, t)}</article>`).join('')}</div>
     </div>`).join('');
 }
 </script>

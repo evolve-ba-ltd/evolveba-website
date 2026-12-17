@@ -1,14 +1,15 @@
-﻿# Cleans personal details from template downloads and rebuilds the all-templates zip.
-# Runs automatically when files in downloads/templates are uploaded or changed.
-name: Clean templates and rebuild zip
+﻿# Cleans personal details from the free downloads and rebuilds the download-all zips.
+# Runs automatically when files in downloads/templates or downloads/modules are uploaded or changed.
+name: Clean downloads and rebuild zips
 
 on:
   push:
     branches: [main]
     paths:
       - "downloads/templates/**"
-      - ".github/scripts/clean_templates.py"
-      - ".github/workflows/clean-templates.yml"
+      - "downloads/modules/**"
+      - ".github/scripts/clean_downloads.py"
+      - ".github/workflows/clean-downloads.yml"
   workflow_dispatch:
 
 permissions:
@@ -31,8 +32,8 @@ jobs:
       - name: Install PDF tool
         run: pip install pikepdf
 
-      - name: Clean templates and rebuild zip
-        run: python .github/scripts/clean_templates.py
+      - name: Clean downloads and rebuild zips
+        run: python .github/scripts/clean_downloads.py
 
       - name: Save changes
         run: |
@@ -43,6 +44,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add downloads
-          git commit -m "Clean template details and rebuild zip"
+          git commit -m "Clean download details and rebuild zips"
           git pull --rebase origin main
           git push
