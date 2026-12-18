@@ -1,0 +1,55 @@
+# Checks every link on the site once a week (Mondays, about 7am UK time).
+# If anything is broken it opens a "Broken links found" issue, which GitHub
+# emails to people watching the repository. While links stay broken it adds
+# a new report to that issue each week, and it closes the issue once
+# everything works again. Run it by hand from the Actions tab at any time.
+name: Weekly link check
+
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/link-check.yml
+      - .github/scripts/check_links.mjs
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: link-check
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Check links
+        id: run
+        run: node .github/scripts/check_links.mjs
+        env:
+          REPORT: link-report.md
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BROKEN: ${{ steps.run.outputs.broken }}
+        run: |
+          gh label create "broken links" --color B60205 --description "Found by the weekly link check" --force
+          num=$(gh issue list --label "broken links" --state open --json number --jq '.[0].number // empty')
+          if [ "${BROKEN:-0}" -gt 0 ]; then
+            if [ -n "$num" ]; then
+              gh issue comment "$num" --body-file link-report.md
+            else
+              gh issue create --title "Broken links found on evolveba.co.uk" --label "broken links" --body-file link-report.md
+            fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "All links are working again as of $(date -u +'%-d %B %Y'). Closing this issue."
+          fi

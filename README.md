@@ -28,3 +28,14 @@ A GitHub Action (`.github/workflows/clean-downloads.yml`) then runs automaticall
 author details in the files with "EvolveBA", removes any link to a template on your PC, and rebuilds
 `downloads/evolveba-ba-templates.zip` and `downloads/evolveba-ba-training-modules.zip`. It shows a
 warning on the run if an uploaded file name doesn't match a download link on the Templates or Training page.
+
+## Weekly link check
+
+Every Monday morning a GitHub Action (`.github/workflows/link-check.yml`, script
+`.github/scripts/check_links.mjs`) checks every outside link, every link between pages and every
+download file. If anything is broken it opens a **Broken links found** issue, which GitHub emails to
+you, and adds a fresh report to it each week until the links are fixed. It then closes the issue
+itself. To run it now, open the **Actions** tab, choose **Weekly link check** and **Run workflow**.
+
+Sites listed under "Please check by hand" refused the automated check. They usually work fine in a
+browser, so there's nothing to do unless they don't.
