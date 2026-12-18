@@ -50,7 +50,7 @@
 </section>
 
 <nav class="jump" aria-label="On this page"><div class="wrap">
-  <a href="#templates">Templates</a><a href="#bundle">Download everything</a><a href="#techniques">Techniques cheat sheet</a><a href="#tips">Using templates well</a>
+  <a href="#templates">Templates</a><a href="#bundle">Download everything</a><a href="#tips">Using templates well</a><a href="#techniques">Techniques cheat sheet</a>
 </div></nav>
 
 <section class="band" id="templates">
@@ -80,17 +80,6 @@
   </div>
 </section>
 
-<section class="band" id="techniques">
-  <div class="wrap">
-    <div class="shead"><div><h2>Techniques cheat sheet</h2><p class="lede">The core BA techniques, what each one is for, and when to reach for it.</p></div></div>
-    <div class="filter" id="techFilter" role="group" aria-label="Filter techniques by stage"></div>
-    <table class="tech stack">
-      <thead><tr><th>Technique</th><th>Use it to</th><th>When</th></tr></thead>
-      <tbody id="techRows"></tbody>
-    </table>
-  </div>
-</section>
-
 <section class="band alt" id="tips">
   <div class="wrap">
     <h2>Using templates well</h2>
@@ -100,6 +89,17 @@
       <div class="card"><h3>Keep one version of the truth</h3><p>Use version numbers and a change log. Link registers to requirements by ID so traceability comes for free.</p></div>
       <div class="card"><h3>Write for the reader</h3><p>Sponsors read the summary; developers read the detail. Lead every document with what the reader needs to decide or do.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="techniques">
+  <div class="wrap">
+    <div class="shead"><div><h2>Techniques cheat sheet</h2><p class="lede">The core BA techniques, what each one is for, and when to reach for it.</p></div></div>
+    <div class="filter" id="techFilter" role="group" aria-label="Filter techniques by stage"></div>
+    <table class="tech stack">
+      <thead><tr><th>Technique</th><th>Use it to</th><th>When</th></tr></thead>
+      <tbody id="techRows"></tbody>
+    </table>
   </div>
 </section>
 </main>
@@ -155,7 +155,7 @@
     ['Business case (five-case model)', 'Make the strategic, economic, commercial, financial and management case', 'Solutions', 'Seeking investment approval'],
     ['Pre-mortem', 'Imagine failure in advance and act on the warning signs now', 'Solutions', 'Before committing significant resource'],
     ['Benefits map', 'Link the change to measurable benefits and owners', 'Solutions', 'Business case through to post go-live review']
-  ];
+  ].sort((a, b) => a[0].localeCompare(b[0], 'en-GB', { sensitivity: 'base' }));
   const fl = document.getElementById('techFilter'), rows = document.getElementById('techRows');
   let cur = 'All';
   const draw = () => {
